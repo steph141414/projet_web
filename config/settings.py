@@ -47,8 +47,8 @@ INSTALLED_APPS = [
 
 
 LOGIN_URL = "profiles:login"
-LOGIN_REDIRECT_URL = "profiles:detail"
-LOGOUT_REDIRECT_URL = "profiles:login"
+LOGIN_REDIRECT_URL = "profil:redirect"
+LOGOUT_REDIRECT_URL = "profil:login"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"

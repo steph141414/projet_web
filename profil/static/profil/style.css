@@ -1,0 +1,164 @@
+body {
+    margin: 0;
+    width: 100%;
+    font-family: Helvetica, Arial, sans-serif;
+    background-color: #fcd9f8;
+    color: #fcd9f8;
+}
+
+header, footer {
+    background-color: #8f6f85;
+    padding: 20px 40px;
+    text-align: center;
+    border: 1px solid #7c455e;
+}
+
+footer {
+    margin: auto;
+    color: #fcd9f8;
+}
+
+section {
+    padding: 40px 20px;
+}
+
+.bloc_authentification {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #8f6f85;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #7c455e;
+    text-align: center;
+}
+
+.bloc_authentification h1 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 30px;
+    text-align: center;
+    color: #fcd9f8;
+}
+
+.bloc_authentification img {
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.bloc_authentification .formulaire {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.bloc_authentification .formulaire label,
+.bloc_authentification .formulaire p {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.formulaire {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.formulaire label {
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    color: #fcd9f8;
+}
+
+.formulaire input,
+.formulaire textarea,
+.formulaire select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: inherit;
+}
+
+.formulaire input:focus,
+.formulaire textarea:focus,
+.formulaire select:focus {
+    outline: none;
+    border-color: #fcd9f8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+.formulaire p.aides {
+    margin: 0;
+    text-align: center;
+}
+
+.txt_aides {
+    margin-top: 10px;
+    font-size: 15px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+.txt_liste {
+    padding-left: 60px;
+    margin-bottom: 0;
+}
+
+.aides {
+    margin-top: 10px;
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.aides ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+#bouton_submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #fcd9f8;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#bouton_submit:hover {
+    background-color: #fcd9f8;
+}
+
+#compte_existant {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+#compte_existant a {
+    color: #fcd9f8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#compte_existant a:hover {
+    text-decoration: underline;
+}

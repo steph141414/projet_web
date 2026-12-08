@@ -1,0 +1,59 @@
+{% extends "profil/baseLayout.html" %}
+
+{% block title %}Inscription — Forum Jeux Vidéo{% endblock %}
+
+{% block content %}
+<div class="bloc_authentification">
+    <h1>Créer un compte joueur</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.errors or form.non_field_errors %}
+            <div class="aides" style="color: #fff0f5; font-weight: 600; margin-bottom: 15px;">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{ field.label }} : {{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="formulaire">
+            <label for="{{ form.username.id_for_label }}">Pseudo (identifiant)</label>
+            {{ form.username }}
+            <small class="aides">50 caractères maximum. Lettres, chiffres et @/./+/-/_ uniquement.</small>
+        </div>
+
+        <div class="formulaire">
+            <label for="{{ form.email.id_for_label }}">Adresse e-mail</label>
+            {{ form.email }}
+        </div>
+
+        <div class="formulaire">
+            <label for="{{ form.password1.id_for_label }}">Mot de passe</label>
+            {{ form.password1 }}
+            <ul class="aides">
+                <li>Au moins 8 caractères.</li>
+                <li>Ne doit pas être trop proche de vos informations personnelles.</li>
+                <li>Ne doit pas être un mot de passe courant ni uniquement composé de chiffres.</li>
+            </ul>
+        </div>
+
+        <div class="formulaire">
+            <label for="{{ form.password2.id_for_label }}">Confirmation du mot de passe</label>
+            {{ form.password2 }}
+            <small class="txt_aides">Saisissez le même mot de passe que ci-dessus pour vérification.</small>
+        </div>
+
+        <button type="submit" id="bouton_submit">S'inscrire</button>
+    </form>
+
+    <p id="compte_existant">
+        Déjà un compte ? <a href="{% url 'profil:login' %}">Se connecter</a>
+    </p>
+</div>
+{% endblock %}

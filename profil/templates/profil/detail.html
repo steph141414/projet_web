@@ -1,0 +1,44 @@
+{% extends "profil/baseLayout.html" %}
+
+{% block title %}Profil de {{ profile.nom_joueur|default:profile.user.username }} — Forum Jeux Vidéo{% endblock %}
+
+{% block content %}
+<div class="bloc_authentification">
+    <h1>{{ profile.nom_joueur|default:profile.user.username }}</h1>
+    <p class="txt_aides">@{{ profile.user.username }}</p>
+
+    {% if profile.avatar %}
+        <div class="formulaire">
+            <img src="{{ profile.avatar.url }}" alt="Avatar de {{ profile.nom_joueur|default:profile.user.username }}" width="140">
+        </div>
+    {% else %}
+        <p class="aides">Aucun avatar défini.</p>
+    {% endif %}
+
+    <div class="formulaire">
+        <label>Plateforme préférée</label>
+        <p class="aides">{{ profile.plateforme_de_jeu|default:"Non renseignée" }}</p>
+    </div>
+
+    <div class="formulaire">
+        <label>Langue parlée</label>
+        <p class="aides">{{ profile.get_langue_parle_display|default:"Non renseignée" }}</p>
+    </div>
+
+    <div class="formulaire">
+        <label>Biographie</label>
+        <p class="aides">{{ profile.biographie|default:"Aucune biographie pour le moment."|linebreaksbr }}</p>
+    </div>
+
+    {% if request.user == profile.user %}
+        <p id="compte_existant">
+            <a href="{% url 'profil:edit' %}">Modifier mon profil</a>
+        </p>
+
+        <form method="post" action="{% url 'profil:logout' %}">
+            {% csrf_token %}
+            <button type="submit" id="bouton_submit">Se déconnecter</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

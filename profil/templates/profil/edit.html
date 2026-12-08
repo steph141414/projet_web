@@ -1,0 +1,71 @@
+{% extends "profil/baseLayout.html" %}
+
+{% block title %}Modifier mon profil — Forum Jeux Vidéo{% endblock %}
+
+{% block content %}
+<div class="bloc_authentification">
+    <h1>Modifier mon profil</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="aides">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="formulaire">
+            <label for="{{ form.nom_joueur.id_for_label }}">Pseudo joueur</label>
+            {{ form.nom_joueur }}
+            {% if form.nom_joueur.errors %}
+                <div class="aides">{{ form.nom_joueur.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="formulaire">
+            <label for="{{ form.plateforme_de_jeu.id_for_label }}">Plateforme préférée</label>
+            {{ form.plateforme_de_jeu }}
+            {% if form.plateforme_de_jeu.errors %}
+                <div class="aides">{{ form.plateforme_de_jeu.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="formulaire">
+            <label for="{{ form.langue_parle.id_for_label }}">Langue parlée</label>
+            {{ form.langue_parle }}
+            {% if form.langue_parle.errors %}
+                <div class="aides">{{ form.langue_parle.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="formulaire">
+            <label for="{{ form.biographie.id_for_label }}">Biographie</label>
+            {{ form.biographie }}
+            {% if form.biographie.errors %}
+                <div class="aides">{{ form.biographie.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="formulaire">
+            <label for="{{ form.avatar.id_for_label }}">Avatar</label>
+            {% if profile.avatar %}
+                <p class="txt_aides">
+                    Avatar actuel :<br>
+                    <img src="{{ profile.avatar.url }}" alt="Avatar actuel" width="120">
+                </p>
+            {% endif %}
+            {{ form.avatar }}
+            {% if form.avatar.errors %}
+                <div class="aides">{{ form.avatar.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit" id="bouton_submit">Enregistrer</button>
+    </form>
+
+    <p id="compte_existant">
+        <a href="{% url 'profil:detail' username=request.user.username %}">Retour au profil</a>
+    </p>
+</div>
+{% endblock %}

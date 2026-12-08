@@ -1,0 +1,27 @@
+<!DOCTYPE html >
+{% load static %}
+<html lang =" fr " >
+<head >
+    <meta charset =" utf -8 " >
+    <title >
+        {% block title %} {% endblock %}
+    </title >
+    {% block styles %}
+        <link rel ="stylesheet" href ="{% static 'profil/style.css' %}">
+    {% endblock %}
+    {% block js %}
+        <script type ="text/javascript" src=" {% static 'profil/myscript.js' %} " ></script>
+    {% endblock %}
+</head >
+<body >
+    <header >
+        <h2 > Forum d'astuces de jeu vidéo </h2 >
+    </header >
+    <section >
+        {% block content %} {% endblock %}
+    </section >
+    <footer >
+        Copyright ENSISA IR 1A
+    </footer >
+</body >
+</html >
