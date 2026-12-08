@@ -18,7 +18,7 @@ class Language(models.TextChoices):
     AU = "au", "Autre"
 
 class Role(models.TextChoices):
-    CL = "client", "Client"
+    CL = "Client", "Client"
     AD = "admin", "Administrateur"
     MO = "Modo", "Modérateur"
 

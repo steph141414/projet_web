@@ -29,6 +29,18 @@
         <label>Biographie</label>
         <p class="aides">{{ profile.biographie|default:"Aucune biographie pour le moment."|linebreaksbr }}</p>
     </div>
+    <div class="formulaire">
+        <label>Date d'inscription</label>
+        <p class="aides">{{ profile.user.date_joined|date:"d/m/Y" }}</p>
+    </div>
+    <div class="formulaire">
+        <label>Dernière connexion</label>
+        <p class="aides">{{ profile.user.last_login|date:"d/m/Y H:i" }}</p>
+    </div>
+    <div class="formulaire">
+        <label>Droits</label>
+        <p class="aides">{{ profile.droit }}</p>
+    </div>
 
     {% if request.user == profile.user %}
         <p id="compte_existant">
