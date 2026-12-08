@@ -38,12 +38,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'accueil.apps.AccueilConfig',
     'post.apps.PostConfig',
     'profil.apps.ProfilConfig',
     'tips.apps.TipsConfig',
     'accueil',
-    
+
 ]
 
 
