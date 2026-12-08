@@ -1,0 +1,107 @@
+*{
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    min-height:100%;
+    text-shadow: 1px 1px 1px black; 
+    color:cyan;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background-color: pink;
+    justify-content: space-between;
+}
+
+body section{
+    flex:1;
+}
+
+body header h1{
+    display: inline-block;
+    line-height:90px;
+    width:100%;
+    text-align:center;
+    color:cyan;
+    background-color: #DC143C;
+    text-shadow: 2px 2px 1px black; 
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+
+}
+
+
+#recherche{
+    display:block;
+    width:60%;
+    margin: 20px auto;
+    height:35px;
+}
+
+#gauche, #droite{
+    display:inline-block;
+    width:48%;
+    vertical-align: top;
+    text-align:center;
+
+}
+
+.lien1{
+    text-decoration: none;
+    color: white;
+}
+
+.recent{
+    font-size:25px;
+    border:2px solid black;
+    margin: 15px 0;
+    background-color: #BC544B;
+    text-decoration: none;
+    color:turquoise;
+}
+
+.nav_recent{
+    margin:20px;
+    display: flex;
+    flex-direction: column;
+}
+
+#droite{
+    border-left:2px solid black;
+}
+
+#div_jeu{
+
+}
+
+.bold{
+    font-weight:bold;
+}
+
+.img_like{
+    margin:25px 0;
+}
+
+#nav2{
+    text-align:center;
+    margin:auto;
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items:center;
+}
+
+.lien1{
+    width:60%;
+    margin:15px;
+    border: 1px solid black;
+
+}
+

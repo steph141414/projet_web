@@ -4,19 +4,39 @@
 {% block title %} Accueil du forum {% endblock %}
 
 {% block content %}
-    <h1>vidéojeux.com</h1>
     <label for="recherche"></label>
     <input type="text" id="recherche" name="recherche" placeholder="Rechercher un forum" />
     <div id="gauche">
-        <h2>Forum les plus récents</h2>
-
+        <h2 class="bold">Forum les plus récents</h2>
+        <nav class="nav_recent">
+            <a href="" class="recent">laaaaaaaaaaa</a>
+            <a href="" class="recent">laaaaaaaaaaa</a>
+            <a href="" class="recent">laaaaaaaaaaa</a>
+            <a href="" class="recent">laaaaaaaaaaa</a>
+            <a href="" class="recent">laaaaaaaaaaa</a>
+        </nav>
+        
     </div>
     <div id="droite">
-        <h2>jeux avec le plus d'astuces</h2>
+        <h2 class="bold">Jeux avec le plus d'astuces</h2>
+        <div id="div_jeu">
+            <img src="{% static 'accueil/images/gta6.jpeg' %}"  width="27%" height="70%" alt="image d'un jeu liké en masse" class="img_like"/>
+            <img src="{% static 'accueil/images/gta6.jpeg' %}"  width="27%" height="70%" alt="image d'un jeu liké en masse" class="img_like"/>
+            <img src="{% static 'accueil/images/gta6.jpeg' %}"  width="27%" height="70%" alt="image d'un jeu liké en masse" class="img_like"/>
+        </div>
     </div>
-    <a href="">Tous les forums </a>
-    <a href="">Créer mon forum de discussion</a>
+    <nav class="nav_recent" id="nav2">
+        <a href="" class="lien1">Tous les forums </a>
+        <a href="" class="lien1">Créer mon forum de discussion</a>
+    </nav>
 {% endblock %}
+
+
+
+
+
+
+
 
 
 
