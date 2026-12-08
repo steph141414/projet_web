@@ -102,6 +102,76 @@ footer{
     width:60%;
     margin:15px;
     border: 1px solid black;
-
+    color:cyan;
+    line-height:70px;
+    background-color: #BC544B;
+    font-size:30px;
 }
+
+.tip{
+    
+    width:70%;
+    margin:10px auto;
+    border: 2px solid black;
+    background-color:rgb(240,170,203) ;
+}
+
+
+.centre{
+    text-align: center;
+    margin:20px 0;
+    color: cyan;
+    background-color: crimson;
+}
+
+.centre2{
+    text-align: center;
+    margin:20px 0;
+    color: cyan;
+    background-color: #610C04;
+}
+
+.cadre{
+    background-color: rgb(220,150,180) ;
+}
+
+.tip_date, .nb_votes{
+    line-height:40px;
+    width:80%;
+    padding: 0 0 0 30px;
+    
+}
+
+.tip_text{
+    margin:15px 0 20px 0;
+    padding:10px 0 0 10px;
+    border-top:2px solid black;
+}
+
+.tip_date{
+    border-top:2px solid black;
+}
+
+.nb_votes{
+    width:16%;
+    border-top:1px solid black;
+    border-right:1px solid black;
+}
+
+.retour{
+    position:fixed;
+    top:200px;
+    left:35px;
+    width:10%;
+    line-height: 45px;
+    text-decoration: none;
+    text-align: center;
+    border:2px solid black;
+    background-color: #BC544B;
+    font-weight:bold;
+    font-size:30px;
+}
+
+
+
 

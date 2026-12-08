@@ -1,0 +1,28 @@
+<!DOCTYPE html >
+{% load static %}
+<html lang =" fr " >
+<head >
+    <meta charset =" utf -8 " >
+    <title >
+        {% block title %} {% endblock %}
+    </title >
+    {% block styles %}
+        <link rel ="stylesheet" href ="{% static 'accueil/style.css' %}">
+    {% endblock %}
+    {% block js %}
+        <script type ="text/javascript" src=" {% static 'accueil/myscript.js' %} " ></script>
+    {% endblock %}
+</head >
+<body >
+    <header >
+        <h1 > Vidéojeux.com </h1 >
+    </header >
+    <section >
+        {% block content %} {% endblock %}
+    </section >
+    <footer >
+        Réalisé par Fehratovic, Penquerc'h, Blatt
+    </footer >
+</body >
+</html >
+

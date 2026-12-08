@@ -9,3 +9,7 @@ class tip(models.Model) :
 
     def __str__(self):
             return self.tip_title
+
+
+
+    

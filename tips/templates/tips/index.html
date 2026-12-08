@@ -1,0 +1,19 @@
+{% extends "tips/baseLayout.html" %}
+{% load static %}
+
+{% block title %} retrouvez ici toutes les astuces {% endblock %}
+
+{% block content %}
+    <h2 class="centre">Tous nos tips</h2>
+    <a href="{% url 'accueil' %}" class="retour">Retour</a>
+    {% for tip in tips %}
+        <div class="tip">
+            <h2 class="centre2">{{ tip.tip_title }}</h2>
+            <p class="tip_text">{{ tip.tip_text }}</p>
+            <p class="tip_date"><span class="italic">date de publication : </span> <span class="cadre">{{ tip.publication_date }}</span></p>
+            <p class="nb_votes"><span class="italic">nombre de likes : </span> <span class="cadre">{{ tip.nb_votes }}</span></p>
+        </div>
+    {% endfor %}
+{% endblock %}
+
+
