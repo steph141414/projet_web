@@ -101,7 +101,7 @@ footer{
 .lien1{
     width:60%;
     margin:15px;
-    border: 1px solid black;
+    border: 2px solid black;
     color:cyan;
     line-height:70px;
     background-color: #BC544B;
@@ -172,6 +172,31 @@ footer{
     font-size:30px;
 }
 
+.connecter{
+    position:fixed;
+    width:7%;
+    line-height:30px;
+    background-color: #610C04;
+    color:cyan;
+    text-align:center;
+    text-decoration: none;
+    border:2px solid black;
+    top:30px;
+    right:270px;
+}
+
+.inscrire{
+    position:fixed;
+    width:7%;
+    line-height:30px;
+    background-color: #BC544B;
+    color:cyan;
+    text-align:center;
+    text-decoration: none;
+    border:2px solid black;
+    top:30px;
+    right:110px;
+}
 
 
 

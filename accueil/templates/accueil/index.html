@@ -4,6 +4,8 @@
 {% block title %} Accueil du forum {% endblock %}
 
 {% block content %}
+    <a href="{% url 'profil:login' %}" class="connecter">Se connecter</a>
+    <a href="{% url 'profil:signup' %}" class="inscrire">S'incrire</a>
     <label for="recherche"></label>
     <input type="text" id="recherche" name="recherche" placeholder="Rechercher un forum" />
     <div id="gauche">
@@ -27,7 +29,7 @@
     </div>
     <nav class="nav_recent" id="nav2">
         <a href="{% url 'tips' %}" class="lien1">Tous les forums </a>
-        <a href="" class="lien1">Créer mon forum de discussion</a>
+        <a href="{% url 'post' %}" class="lien1">Créer mon forum de discussion</a>
     </nav>
 {% endblock %}
 

@@ -6,10 +6,24 @@ app_name = "profil"
 
 urlpatterns = [
     path("inscription/", views.inscription, name="signup"),
-    path("connexion/", auth_views.LoginView.as_view(template_name="profil/connecter.html"), name="login",),
-    path("deconnexion/", auth_views.LogoutView.as_view(), name="logout"),
+
+    path(
+        "connexion/",
+        auth_views.LoginView.as_view(
+            template_name="profil/connecter.html"
+        ),
+        name="login"
+    ),
+
+    path(
+        "deconnexion/",
+        auth_views.LogoutView.as_view(next_page="profil:login"),
+        name="logout"
+    ),
+
     path("modifier/", views.profile_edit, name="edit"),
-    path("deconnexion/", auth_views.LogoutView.as_view(next_page="profil:login"), name="logout"),
+
     path("redirection/", views.profile_redirect, name="redirect"),
+
     path("<str:username>/", views.profile_detail, name="detail"),
 ]
