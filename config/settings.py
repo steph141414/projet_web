@@ -30,6 +30,7 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -42,6 +43,14 @@ INSTALLED_APPS = [
     'profil.apps.ProfilConfig',
     'tips.apps.TipsConfig',
 ]
+
+
+LOGIN_URL = "profiles:login"
+LOGIN_REDIRECT_URL = "profiles:detail"
+LOGOUT_REDIRECT_URL = "profiles:login"
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
