@@ -15,4 +15,4 @@ class Inscription(UserCreationForm):
 class MaJ_Profile(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ("nom_joueur", "biographie", "plateforme_de_jeu", "avatar")
+        fields = ("user","nom_joueur", "biographie", "plateforme_de_jeu", "avatar","langue_parle","droit")

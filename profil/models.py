@@ -26,7 +26,7 @@ class Profile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile")
     nom_joueur = models.CharField(max_length=(50))
     biographie = models.TextField(max_length=300, blank=True)
-    platforme_de_jeu = models.CharField(max_length=50, blank=True)
+    plateforme_de_jeu = models.CharField(max_length=50, blank=True)
     avatar = models.ImageField(upload_to="avatars/", blank=True, null=True)
     langue_parle = models.CharField(max_length=10, choices=Language.choices, default=Language.FR, blank=True,)
     droit = models.CharField(max_length=10, choices = Role.choices, default=Role.CL)
