@@ -3,18 +3,43 @@
     padding:0;
 }
 
+:root{
+    --text:cyan;
+    --text2:turquoise;
+    --background1:pink;
+    --background2:#DC143C;
+    --background3:#BC544B;
+    --background4:rgb(240,170,203);
+    --background5:crimson;
+    --background6:#610C04;
+    --background7:rgb(220,150,180);
+}
+
+body.nuit{
+    --text: #80DEEA;          
+    --text2: #4DD0E1;         
+
+    --background1: #0B1120;  
+    --background2: #14213D;   
+    --background3: #1B2A41;   
+    --background4: #202D40;   
+    --background5: #263B5A;   
+    --background6: #101B30;   
+    --background7: #30445F;
+}
+
 html,body{
     min-height:100%;
     text-shadow: 1px 1px 1px black; 
-    color:cyan;
+    color:var(--text);
 }
 
 body{
     min-height:100vh;
     display:flex;
     flex-direction:column;
-    background-color: pink;
-    justify-content: space-between;
+    background-color:var(--background1);
+    justify-content:space-between;
 }
 
 body section{
@@ -22,55 +47,52 @@ body section{
 }
 
 body header h1{
-    display: inline-block;
+    display:inline-block;
     line-height:90px;
     width:100%;
     text-align:center;
-    color:cyan;
-    background-color: #DC143C;
-    text-shadow: 2px 2px 1px black; 
+    color:var(--text);
+    background-color:var(--background2);
+    text-shadow:2px 2px 1px black; 
 }
 
 footer{
     text-align:center;
     padding:20px;
-
 }
-
 
 #recherche{
     display:block;
     width:60%;
-    margin: 20px auto;
+    margin:20px auto;
     height:35px;
 }
 
 #gauche, #droite{
     display:inline-block;
     width:48%;
-    vertical-align: top;
+    vertical-align:top;
     text-align:center;
-
 }
 
 .lien1{
-    text-decoration: none;
-    color: white;
+    text-decoration:none;
+    color:white;
 }
 
 .recent{
     font-size:25px;
     border:2px solid black;
-    margin: 15px 0;
-    background-color: #BC544B;
-    text-decoration: none;
-    color:turquoise;
+    margin:15px 0;
+    background-color:var(--background3);
+    text-decoration:none;
+    color:var(--text2);
 }
 
 .nav_recent{
     margin:20px;
-    display: flex;
-    flex-direction: column;
+    display:flex;
+    flex-direction:column;
 }
 
 #droite{
@@ -93,53 +115,50 @@ footer{
     text-align:center;
     margin:auto;
     display:flex;
-    flex-direction: column;
-    justify-content: space-between;
+    flex-direction:column;
+    justify-content:space-between;
     align-items:center;
 }
 
 .lien1{
     width:60%;
     margin:15px;
-    border: 2px solid black;
-    color:cyan;
+    border:2px solid black;
+    color:var(--text);
     line-height:70px;
-    background-color: #BC544B;
+    background-color:var(--background3);
     font-size:30px;
 }
 
 .tip{
-    
     width:70%;
     margin:10px auto;
-    border: 2px solid black;
-    background-color:rgb(240,170,203) ;
+    border:2px solid black;
+    background-color:var(--background4);
 }
 
-
 .centre{
-    text-align: center;
+    text-align:center;
     margin:20px 0;
-    color: cyan;
-    background-color: crimson;
+    color:var(--text);
+    background-color:var(--background5);
 }
 
 .centre2{
-    text-align: center;
+    text-align:center;
     margin:20px 0;
-    color: cyan;
-    background-color: #610C04;
+    color:var(--text);
+    background-color:var(--background6);
 }
 
 .cadre{
-    background-color: rgb(220,150,180) ;
+    background-color:var(--background7);
 }
 
 .tip_date, .nb_votes{
     line-height:40px;
     width:80%;
-    padding: 0 0 0 30px;
-    
+    padding:0 0 0 30px;
 }
 
 .tip_text{
@@ -163,11 +182,11 @@ footer{
     top:200px;
     left:35px;
     width:10%;
-    line-height: 45px;
-    text-decoration: none;
-    text-align: center;
+    line-height:45px;
+    text-decoration:none;
+    text-align:center;
     border:2px solid black;
-    background-color: #BC544B;
+    background-color:var(--background3);
     font-weight:bold;
     font-size:30px;
 }
@@ -176,10 +195,10 @@ footer{
     position:fixed;
     width:7%;
     line-height:30px;
-    background-color: #610C04;
-    color:cyan;
+    background-color:var(--background6);
+    color:var(--text);
     text-align:center;
-    text-decoration: none;
+    text-decoration:none;
     border:2px solid black;
     top:30px;
     right:270px;
@@ -189,14 +208,22 @@ footer{
     position:fixed;
     width:7%;
     line-height:30px;
-    background-color: #BC544B;
-    color:cyan;
+    background-color:var(--background3);
+    color:var(--text);
     text-align:center;
-    text-decoration: none;
+    text-decoration:none;
     border:2px solid black;
     top:30px;
     right:110px;
 }
 
+#theme_toggle{
+    position:fixed;
+    top:12px;
+    left:50px;
+    width:70px;
+    height:70px;
+    font-size:40px;
+}
 
 

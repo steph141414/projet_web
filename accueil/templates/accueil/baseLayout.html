@@ -13,16 +13,20 @@
         <script type ="text/javascript" src=" {% static 'accueil/myscript.js' %} " ></script>
     {% endblock %}
 </head >
+
+
 <body >
     <header >
         <h1 > Vidéojeux.com </h1 >
     </header >
     <section >
+        <button id="theme_toggle">☀️</button>
         {% block content %} {% endblock %}
     </section >
     <footer >
         Réalisé par Fehratovic, Penquerc'h, Blatt
     </footer >
+    <script src="{% static 'js/theme.js' %}"></script>
 </body >
 </html >
 
