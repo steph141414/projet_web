@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from .models import Profile
 
 
-class SignUpForm(UserCreationForm):
+class Inscription(UserCreationForm):
     email = forms.EmailField(required=True)
 
     class Meta:
@@ -12,7 +12,7 @@ class SignUpForm(UserCreationForm):
         fields = ("username", "email")
 
 
-class ProfileUpdateForm(forms.ModelForm):
+class MaJ_Profile(forms.ModelForm):
     class Meta:
         model = Profile
         fields = ("nom_joueur", "biographie", "plateforme_prefere", "avatar")
