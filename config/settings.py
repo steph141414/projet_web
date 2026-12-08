@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'post.apps.PostConfig',
     'profil.apps.ProfilConfig',
     'tips.apps.TipsConfig',
+    'accueil',
+    
 ]
 
 
