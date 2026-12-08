@@ -19,6 +19,7 @@ class Language(models.TextChoices):
     AR = "ar", "Arabe"
     AU = "au", "Autre"
 
+
 class Profile(models.Model):
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -29,6 +30,7 @@ class Profile(models.Model):
     biographie = models.TextField(max_length=300, blank=True)
     favorite_platform = models.CharField(max_length=50, blank=True)
     avatar = models.ImageField(upload_to="avatars/", blank=True, null=True)
+"""
     langue_parlé = gamer_tag = models.CharField(max_length=50, blank=True)
     bio = models.TextField(max_length=300, blank=True)
     favorite_platform = models.CharField(max_length=50, blank=True)
@@ -36,7 +38,7 @@ class Profile(models.Model):
 
     def __str__(self):
         return self.gamer_tag or self.user.username
-
+"""
 
 @receiver(post_save, sender=settings.AUTH_USER_MODEL)
 def create_or_save_user_profile(sender, instance, created, **kwargs):
