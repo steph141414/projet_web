@@ -25,7 +25,7 @@ class Profile(models.Model):
     biographie = models.TextField(max_length=300, blank=True)
     platforme_de_jeu = models.CharField(max_length=50, blank=True)
     avatar = models.ImageField(upload_to="avatars/", blank=True, null=True)
-    langue_parlé = models.CharField(max_length=10, choices=Language.choices, default=Language.FR, blank=True,)
+    langue_parle = models.CharField(max_length=10, choices=Language.choices, default=Language.FR, blank=True,)
 
     def __str__(self):
         return self.nom_joueur or self.user.username
