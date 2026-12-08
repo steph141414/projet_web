@@ -1,6 +1,4 @@
 from django.db import models
-
-# Create your models here.
 from django.conf import settings
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -19,6 +17,10 @@ class Language(models.TextChoices):
     AR = "ar", "Arabe"
     AU = "au", "Autre"
 
+class Role(models.TextChoices):
+    CL = "client", "Client"
+    AD = "admin", "Administrateur"
+    MO = "Modo", "Modérateur"
 
 class Profile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile")
@@ -27,7 +29,7 @@ class Profile(models.Model):
     platforme_de_jeu = models.CharField(max_length=50, blank=True)
     avatar = models.ImageField(upload_to="avatars/", blank=True, null=True)
     langue_parle = models.CharField(max_length=10, choices=Language.choices, default=Language.FR, blank=True,)
-
+    droit = models.CharField(max_length=10, choices = Role.choices, default=Role.CL)
     def __str__(self):
         return self.nom_joueur or self.user.username
 
