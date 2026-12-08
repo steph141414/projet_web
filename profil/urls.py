@@ -6,7 +6,7 @@ app_name = "profiles"
 
 urlpatterns = [
     path("inscription/", views.signup, name="signup"),
-    path("connexion/", auth_views.LoginView.as_view(template_name="profiles/login.html"), name="login",),
+    path("connexion/", auth_views.LoginView.as_view(template_name="profiles/connecter.html"), name="login",),
     path("deconnexion/", auth_views.LogoutView.as_view(), name="logout"),
     path("modifier/", views.profile_edit, name="edit"),
     path("<str:username>/", views.profile_detail, name="detail"),
