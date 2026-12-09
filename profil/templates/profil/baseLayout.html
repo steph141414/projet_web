@@ -9,19 +9,19 @@
     {% block styles %}
         <link rel ="stylesheet" href ="{% static 'profil/style.css' %}">
     {% endblock %}
-    {% block js %}
-        <script type ="text/javascript" src=" {% static 'profil/myscript.js' %} " ></script>
-    {% endblock %}
 </head >
 <body >
     <header >
-        <h2 > Forum d'astuces de jeu vidéo </h2 >
+        <h1 class="title"> Forum d'astuces de jeu vidéo </h1 >
     </header >
     <section >
+        <button id="theme_toggle">☀️</button>
         {% block content %} {% endblock %}
     </section >
     <footer >
         Copyright ENSISA IR 1A
     </footer >
+    <script src="{% static 'js/theme.js' %}"></script>
 </body >
 </html >
+

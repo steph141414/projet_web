@@ -189,6 +189,7 @@ footer{
     background-color:var(--background3);
     font-weight:bold;
     font-size:30px;
+    color:var(--text);
 }
 
 .connecter{
@@ -224,6 +225,10 @@ footer{
     width:70px;
     height:70px;
     font-size:40px;
+}
+
+header{
+    border:2px solid black;
 }
 
 

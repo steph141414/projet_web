@@ -1,22 +1,26 @@
-const bouton=document.getElementById("theme_toggle");
+const bouton = document.getElementById("theme_toggle");
 
 const themeEnregistre = localStorage.getItem("theme");
 
-if (themeEnregistre == "nuit"){
+if (themeEnregistre === "nuit") {
     document.body.classList.add("nuit");
-    bouton.textContent="☀️";
+    bouton.textContent = "☀️";
 } else {
-    bouton.textContent="🌙";
+    document.body.classList.remove("nuit");
+    bouton.textContent = "🌙";
 }
 
-bouton.addEventListener("click",function (){
+bouton.addEventListener("click", function() {
+
     document.body.classList.toggle("nuit");
+
     const modenuit = document.body.classList.contains("nuit");
-    if (modenuit){
-        localStorage.setItem("theme","nuit");
-        bouton.textContent="☀️";
+
+    if (modenuit) {
+        localStorage.setItem("theme", "nuit");
+        bouton.textContent = "☀️";
     } else {
-        localStorage.setItem("theme","jour");
-        bouton.textContent="🌙";
+        localStorage.setItem("theme", "jour");
+        bouton.textContent = "🌙";
     }
-})
+});
