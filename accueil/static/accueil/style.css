@@ -230,4 +230,19 @@ header{
     border:2px solid black;
 }
 
+.img_game{
+    display:inline-block;
+    width:220px;
+    height:220px;
+    object-fit:contain;
+}
 
+
+
+.tip_box{
+    display:flex;
+}
+
+.infos{
+    width:80%;
+}
