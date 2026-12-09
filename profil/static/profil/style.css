@@ -3,7 +3,6 @@
     padding: 0;
 }
 
-<<<<<<< HEAD
 :root {
     --text: cyan;
     --text2: turquoise;
@@ -31,43 +30,6 @@ body.nuit {
 
 html,
 body {
-=======
-#theme_toggle{
-    position:absolute;
-    top:12px;
-    left:50px;
-    width:70px;
-    height:70px;
-    font-size:40px;
-}
-
-:root{
-    --text:cyan;
-    --text2:turquoise;
-    --background1:pink;
-    --background2:#DC143C;
-    --background3:#BC544B;
-    --background4:rgb(240,170,203);
-    --background5:crimson;
-    --background6:#610C04;
-    --background7:rgb(220,150,180);
-}
-
-body.nuit{
-    --text: #80DEEA;          
-    --text2: #4DD0E1;         
-
-    --background1: #0B1120;  
-    --background2: #14213D;   
-    --background3: #1B2A41;   
-    --background4: #202D40;   
-    --background5: #263B5A;   
-    --background6: #101B30;   
-    --background7: #30445F;
-}
-
-html, body {
->>>>>>> 876c16d5ce1e0c12a15d80a02f33e258887cbe87
     min-height: 100%;
     text-shadow: 1px 1px 1px black;
     color: var(--text);
@@ -82,25 +44,17 @@ body {
     font-family: Helvetica, Arial, sans-serif;
 }
 
-<<<<<<< HEAD
 header{
     height : 50px;
 }
 
-header,footer {
-=======
 header, footer {
->>>>>>> 876c16d5ce1e0c12a15d80a02f33e258887cbe87
     background-color: var(--background2);
     padding: 20px 40px;
     text-align: center;
     border: 2px solid black;
     color: var(--text);
-<<<<<<< HEAD
-=======
     position:relative;
-   
->>>>>>> 876c16d5ce1e0c12a15d80a02f33e258887cbe87
 }
 
 footer {
@@ -385,7 +339,6 @@ section {
     line-height: 45px;
     text-decoration: none;
     text-align: center;
-<<<<<<< HEAD
     border: 2px solid black;
     background-color: var(--background3);
     font-weight: bold;
@@ -419,7 +372,7 @@ section {
 }
 
 #theme_toggle {
-    position: fixed;
+    position: absolute;
     top: 12px;
     left: 50px;
     width: 70px;
@@ -457,15 +410,3 @@ header a:hover {
 header h2{
     padding-top: 10px;
 }
-=======
-    border:2px solid black;
-    background-color: var(--background3);
-    font-weight:bold;
-    font-size:30px;
-    color:var(--text);
-}
-
-
-
-
->>>>>>> 876c16d5ce1e0c12a15d80a02f33e258887cbe87
