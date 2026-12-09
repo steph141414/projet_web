@@ -19,14 +19,24 @@ class Language(models.TextChoices):
 
 class Role(models.TextChoices):
     CL = "Client", "Client"
-    AD = "admin", "Administrateur"
+    AD = "Admin", "Administrateur"
     MO = "Modo", "Modérateur"
+
+class Plateforme(models.TextChoices):
+    PC = "Ordinateur", "Ordinateur"
+    PS = "PlayStation", "PlayStation"
+    SW = "Switch", "Switch"
+    MO = "Mobile", "Mobile"
+    XB = "Xbox", "Xbox"
+    WI = "Wii", "Wii"
+    DS = "DS", "DS"
+    AU = "Autre", "Autre"
 
 class Profile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile")
     nom_joueur = models.CharField(max_length=(50))
     biographie = models.TextField(max_length=300, blank=True)
-    plateforme_de_jeu = models.CharField(max_length=50, blank=True)
+    plateforme_de_jeu = models.CharField(max_length=12, choices=Plateforme.choices, default=Plateforme.AU, blank=True,)
     avatar = models.ImageField(upload_to="avatars/", blank=True, null=True)
     langue_parle = models.CharField(max_length=10, choices=Language.choices, default=Language.FR, blank=True,)
     droit = models.CharField(max_length=10, choices = Role.choices, default=Role.CL)
