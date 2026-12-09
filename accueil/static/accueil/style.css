@@ -99,18 +99,28 @@ footer{
     border-left:2px solid black;
 }
 
-#div_jeu{
 
-}
 
 .bold{
     font-weight:bold;
 }
 
-.img_like{
-    margin:25px 0;
+
+#div_jeu{
+    display:flex;
+    width:50%;
+    height:350px;
+    gap:15px;
+    margin:20px auto;
 }
 
+#div_jeu .img_like{
+    flex:1;
+    min-width:0;
+    height:100%;
+    margin:0;
+    object-fit:cover;
+}
 #nav2{
     text-align:center;
     margin:auto;
