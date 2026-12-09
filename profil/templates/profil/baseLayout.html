@@ -16,12 +16,17 @@
 <body >
     <header >
         <h2 > Forum d'astuces de jeu vidéo </h2 >
+            <nav>
+                <a href="http://127.0.0.1:8000/">Accueil</a>
+            </nav>
     </header >
     <section >
+        <button id="theme_toggle">☀️</button>
         {% block content %} {% endblock %}
     </section >
     <footer >
-        Copyright ENSISA IR 1A
+        Réalisé par Fehratovic, Penquerc'h, Blatt
     </footer >
+    <script src="{% static 'js/theme.js' %}"></script>
 </body >
 </html >
