@@ -231,13 +231,15 @@ footer{
     right:110px;
 }
 
-#theme_toggle{
-    position:absolute;
-    top:12px;
-    left:50px;
-    width:70px;
-    height:70px;
-    font-size:40px;
+#theme_toggle {
+    position: absolute;
+    top: 12px;
+    left: 50px;
+    width: 70px;
+    height: 70px;
+    font-size: 40px;
+    border: 2px solid black;
+    border-radius:8px;
 }
 
 header{
