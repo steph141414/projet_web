@@ -394,11 +394,11 @@ header h2{
     text-align:center;
     text-decoration:none;
     border:2px solid black;
-    top:30px;
-    right:70px;
+    top:-30px;
+    right:30px;
     border-radius: 8px;
 }
 
-#bouton_accueil_connecter:hover {
+#theme_toggle:hover {
     background-color: #a8a9ab;
 }
