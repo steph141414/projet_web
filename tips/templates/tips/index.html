@@ -8,7 +8,9 @@
     {% for tip in tips %}
         <div class="tip">
             <h2 class="centre2">{{ tip.tip_title }}</h2>
-            <p class="tip_text">{{ tip.tip_text }}</p>
+            <div class="text_parent">
+                <p class="tip_text">{{ tip.tip_text }}</p>
+            </div>
             <div class="tip_box">
                 <div class="infos">
                     <p class="tip_date"><span class="italic">date de publication : </span> <span class="cadre">{{ tip.publication_date }}</span></p>
