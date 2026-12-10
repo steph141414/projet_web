@@ -206,7 +206,7 @@ footer{
 }
 
 .connecter{
-    position:fixed;
+    position:absolute;
     width:7%;
     line-height:30px;
     background-color:var(--background6);
@@ -219,7 +219,7 @@ footer{
 }
 
 .inscrire{
-    position:fixed;
+    position:absolute;
     width:7%;
     line-height:30px;
     background-color:var(--background3);
@@ -232,7 +232,7 @@ footer{
 }
 
 #theme_toggle{
-    position:fixed;
+    position:absolute;
     top:12px;
     left:50px;
     width:70px;

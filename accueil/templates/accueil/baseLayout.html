@@ -21,6 +21,8 @@
     </header >
     <section >
         <button id="theme_toggle">☀️</button>
+        <a href="{% url 'profil:login' %}" class="connecter">Se connecter</a>
+        <a href="{% url 'profil:signup' %}" class="inscrire">S'incrire</a>
         {% block content %} {% endblock %}
     </section >
     <footer >
