@@ -1,0 +1,27 @@
+{% extends "tips/baseLayout.html" %}
+{% load static %}
+
+{% block title %} retrouvez ici toutes les astuces {% endblock %}
+
+{% block content %}
+    <a href="{% url 'accueil' %}" class="retour">Retour</a>
+    <div class="tip">
+        <h2 class="centre2">{{ tip.tip_title }}</h2>
+        <p class="tip_text">{{ tip.tip_text }}</p>
+        <div class="tip_box">
+            <div class="infos">
+                <p class="tip_date"><span class="italic">date de publication : </span> <span class="cadre">{{ tip.publication_date }}</span></p>
+                <p class="nb_votes"><span class="italic">nombre de likes : </span> <span class="cadre">{{ tip.nb_votes }}</span></p>
+                <p class="tip_date"> Jeu concerné : <span class="cadre">{{ tip.tip_game }}</span></p>
+            </div>
+            {% if tip.img_tip %}
+                <img src="{{ tip.img_tip.url }}" alt="Image du jeu" class="img_game"/>
+            {% else %}
+                <p>Aucune image disponible.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+
+

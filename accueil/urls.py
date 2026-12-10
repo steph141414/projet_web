@@ -3,6 +3,7 @@ from . import views
 
 
 urlpatterns = [
-    path('',views.index, name='accueil')
+    path('',views.index, name='accueil'),
 ]
+
 
