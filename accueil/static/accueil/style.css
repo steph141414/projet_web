@@ -108,7 +108,7 @@ footer{
 
 #div_jeu{
     display:flex;
-    width:50%;
+    width:80%;
     height:350px;
     gap:15px;
     margin:20px auto;
@@ -120,6 +120,7 @@ footer{
     height:100%;
     margin:0;
     object-fit:cover;
+    width:%
 }
 
 #nav2{
