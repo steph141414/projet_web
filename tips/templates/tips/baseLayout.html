@@ -16,6 +16,7 @@
     </header >
     <section >
         <button id="theme_toggle">☀️</button>
+        <a href="{% url 'accueil' %}" class="retour"><img src="/media/media/arrow.png" width="70px" height="70px" alt="flèche_retour" /></a>
         {% block content %} {% endblock %}
     </section >
     <footer >
@@ -24,4 +25,5 @@
     <script src="{% static 'js/theme.js' %}"></script>
 </body >
 </html >
+
 
