@@ -23,9 +23,9 @@
     <section >
         <button id="theme_toggle">☀️</button>
         <nav>
-            <a id="bouton_accueil" href="{% url 'accueil' %}">⌂</a>
+            <a id="bouton_accueil_connecter" href="{% url 'accueil' %}">⌂</a>
             {% if user.is_authenticated %}
-                <a id="bouton_profil" href="{% url 'profil:detail' user.username %}">Mon profil ({{ user.username }})</a>
+                <a id="bouton_profil" href="{% url 'profil:detail' user.username %}">Mon profil</a>
                 <form method="post" action="{% url 'profil:logout' %}" style="display:inline;">
                 {% csrf_token %}
                 <button id="bouton_deconnecter" type="submit">Se déconnecter</button>

@@ -16,6 +16,19 @@
     </header >
     <section >
         <button id="theme_toggle">☀️</button>
+        <nav>
+            <a id="bouton_accueil_connecter" href="{% url 'accueil' %}">⌂</a>
+            {% if user.is_authenticated %}
+                <a id="bouton_profil" href="{% url 'profil:detail' user.username %}">Mon profil</a>
+                <form method="post" action="{% url 'profil:logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button id="bouton_deconnecter" type="submit">Se déconnecter</button>
+                </form>
+            {% else %}
+                <a class="connecter" href="{% url 'profil:login' %}">Se connecter</a>
+                <a class="inscrire" href="{% url 'profil:signup' %}">S'inscrire</a>
+            {% endif %}
+        </nav>
         <a href="{% url 'accueil' %}" class="retour"><img src="/media/media/arrow.png" width="70px" height="70px" alt="flèche_retour" /></a>
         {% block content %} {% endblock %}
     </section >

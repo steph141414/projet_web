@@ -219,13 +219,14 @@ footer{
     position:absolute;
     width:7%;
     line-height:30px;
-    background-color:var(--background6);
+    background-color:var(--background3);
     color:var(--text);
     text-align:center;
     text-decoration:none;
     border:2px solid black;
     top:30px;
-    right:290px;
+    right:251px;
+    border-radius: 8px;
 }
 
 .inscrire{
@@ -239,6 +240,7 @@ footer{
     border:2px solid black;
     top:30px;
     right:130px;
+    border-radius: 8px;
 }
 
 #theme_toggle{
@@ -248,6 +250,7 @@ footer{
     width:70px;
     height:70px;
     font-size:40px;
+    border-radius: 8px;
 }
 
 header{
@@ -288,7 +291,21 @@ nav{
     
 }
 
-#bouton_accueil{
+#bouton_accueil_connecter{
+    position:absolute;
+    width:3%;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:30px;
+    right:70px;
+    border-radius: 8px;
+}
+
+#bouton_profil{
     position:absolute;
     width:7%;
     line-height:30px;
@@ -298,5 +315,20 @@ nav{
     text-decoration:none;
     border:2px solid black;
     top:30px;
-    right:130px;
+    right:250px;
+    border-radius: 8px;
+}
+
+#bouton_deconnecter{
+    position:absolute;
+    width:7%;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:30px;
+    right:132px;
+    border-radius: 8px;
 }
