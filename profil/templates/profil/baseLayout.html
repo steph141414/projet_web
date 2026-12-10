@@ -1,31 +1,47 @@
-<!DOCTYPE html >
-{% load static %}
-<html lang =" fr " >
-<head >
-    <meta charset =" utf -8 " >
-    <title >
-        {% block title %} {% endblock %}
-    </title >
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as AVAILABLE_LANGUAGES %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <title>
+        {% block title %}{% endblock %}
+    </title>
     {% block styles %}
-        <link rel ="stylesheet" href ="{% static 'profil/style.css' %}">
+        <link rel="stylesheet" href="{% static 'profil/style.css' %}">
     {% endblock %}
-</head >
-<body >
-    <header >
-        <h2 > Vidéojeux.com </h2 >
-            <nav>
-                <a id="bouton_profil_connecter" href="http://127.0.0.1:8000/">⌂</a>
-            </nav>
-        
-        <button id="theme_toggle">☀️</button>
-    </header >
-    <section >
-        {% block content %} {% endblock %}
-    </section >
-    <footer >
-        Réalisé par Fehratovic, Penquerc'h, Blatt
-    </footer >
-    <script src="{% static 'js/theme.js' %}"></script>
-</body >
-</html >
+</head>
+<body>
+    <header>
+        <h2>{% trans "VidéoJeux.com" %}</h2>
+        <nav>
+            <a id="bouton_profil_connecter" href="{% url 'accueil' %}" aria-label="{% trans 'Accueil' %}">⌂</a>
+        </nav>
 
+        <button id="theme_toggle" aria-label="{% trans 'Changer de thème' %}">☀️</button>
+    </header>
+    <section>
+         {# Sélecteur de langue #}
+        <form id="language_form" action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <select name="language" aria-label="{% trans 'Langue' %}">
+                {% for code, name in AVAILABLE_LANGUAGES %}
+                    <option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>
+                        {{ name }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit">{% trans "Valider" %}</button>
+        </form>
+    </section>
+    <section>
+        {% block content %}{% endblock %}
+    </section>
+    <footer>
+        {% trans "Réalisé par" %} Fehratovic, Penquerc'h, Blatt
+    </footer>
+    <script src="{% static 'js/theme.js' %}"></script>
+</body>
+</html>

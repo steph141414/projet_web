@@ -1,43 +1,33 @@
 {% extends "accueil/baseLayout.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %} Accueil du forum {% endblock %}
+{% block title %}{% trans "Accueil du forum" %}{% endblock %}
 
 {% block content %}
-    <label for="recherche"></label>
-    <input type="text" id="recherche" name="recherche" placeholder="Rechercher un forum" />
+    <input type="text" id="recherche" name="recherche"
+           placeholder="{% trans 'Rechercher un forum' %}"
+           aria-label="{% trans 'Rechercher un forum' %}" />
     <div id="gauche">
-        <h2 class="bold">Forum les plus récents</h2>
+        <h2 class="bold">{% trans "Forum les plus récents" %}</h2>
         <nav class="nav_recent">
             {% for tip in derniers_tips %}
                 <a href="{% url 'detail_tip' tip.id %}" class="recent">{{ tip.tip_title }}</a>
             {% endfor %}
         </nav>
-        
     </div>
     <div id="droite">
-        <h2 class="bold">Jeux avec le plus d'astuces</h2>
+        <h2 class="bold">{% trans "Jeux avec le plus d'astuces" %}</h2>
         <div id="div_jeu">
             {% for jeu in jeux_populaires %}
                 {% if jeu.img_game %}
-                    <img src="{{ jeu.img_game.url }}"  alt="Image de {{ jeu.game_name }}" class="img_like"/>
+                    {% blocktrans with name=jeu.game_name asvar texte_alt %}Image de {{ name }}{% endblocktrans %}
+                    <img src="{{ jeu.img_game.url }}" alt="{{ texte_alt }}" class="img_like"/>
                 {% endif %}
             {% endfor %}
         </div>
     </div>
     <nav class="nav_recent" id="nav2">
-        <a href="{% url 'tips' %}" class="lien1">Tous les forums </a>
-        <a href="{% url 'post' %}" class="lien1">Créer mon forum de discussion</a>
+        <a href="{% url 'tips' %}" class="lien1">{% trans "Tous les forums" %}</a>
+        <a href="{% url 'post' %}" class="lien1">{% trans "Créer mon forum de discussion" %}</a>
     </nav>
 {% endblock %}
-
-
-
-
-
-
-
-
-
-
-

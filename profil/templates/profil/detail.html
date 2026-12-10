@@ -1,56 +1,62 @@
 {% extends "profil/baseLayout.html" %}
+{% load i18n %}
 
-{% block title %}Profil de {{ profile.nom_joueur|default:profile.user.username }} — Forum Jeux Vidéo{% endblock %}
+{% block title %}{% blocktrans with nom=profile.nom_joueur|default:profile.user.username %}Profil de {{ nom }}{% endblocktrans %}{% endblock %}
 
 {% block content %}
+{% trans "Non renseignée" as non_renseignee %}
+{% trans "Aucune biographie pour le moment." as aucune_bio %}
+{% with nom=profile.nom_joueur|default:profile.user.username %}
 <div class="bloc_authentification">
-    <h1>{{ profile.nom_joueur|default:profile.user.username }}</h1>
+    <h1>{{ nom }}</h1>
     <p class="txt_aides">@{{ profile.user.username }}</p>
 
     {% if profile.avatar %}
         <div class="formulaire">
-            <img src="{{ profile.avatar.url }}" alt="Avatar de {{ profile.nom_joueur|default:profile.user.username }}" width="140">
+            {% blocktrans asvar texte_alt %}Avatar de {{ nom }}{% endblocktrans %}
+            <img src="{{ profile.avatar.url }}" alt="{{ texte_alt }}" width="140">
         </div>
     {% else %}
-        <p class="aides">Aucun avatar défini.</p>
+        <p class="aides">{% trans "Aucun avatar défini." %}</p>
     {% endif %}
 
     <div class="formulaire">
-        <label>Plateforme préférée</label>
-        <p class="aides">{{ profile.plateforme_de_jeu|default:"Non renseignée" }}</p>
+        <label>{% trans "Plateforme préférée" %}</label>
+        <p class="aides">{{ profile.plateforme_de_jeu|default:non_renseignee }}</p>
     </div>
 
     <div class="formulaire">
-        <label>Langue parlée</label>
-        <p class="aides">{{ profile.get_langue_parle_display|default:"Non renseignée" }}</p>
+        <label>{% trans "Langue parlée" %}</label>
+        <p class="aides">{{ profile.get_langue_parle_display|default:non_renseignee }}</p>
     </div>
 
     <div class="formulaire">
-        <label>Biographie</label>
-        <p class="aides">{{ profile.biographie|default:"Aucune biographie pour le moment."|linebreaksbr }}</p>
+        <label>{% trans "Biographie" %}</label>
+        <p class="aides">{{ profile.biographie|default:aucune_bio|linebreaksbr }}</p>
     </div>
     <div class="formulaire">
-        <label>Date d'inscription</label>
-        <p class="aides">{{ profile.user.date_joined|date:"d/m/Y" }}</p>
+        <label>{% trans "Date d'inscription" %}</label>
+        <p class="aides">{{ profile.user.date_joined|date:"SHORT_DATE_FORMAT" }}</p>
     </div>
     <div class="formulaire">
-        <label>Dernière connexion</label>
-        <p class="aides">{{ profile.user.last_login|date:"d/m/Y H:i" }}</p>
+        <label>{% trans "Dernière connexion" %}</label>
+        <p class="aides">{{ profile.user.last_login|date:"SHORT_DATETIME_FORMAT" }}</p>
     </div>
     <div class="formulaire">
-        <label>Droits</label>
+        <label>{% trans "Droits" %}</label>
         <p class="aides">{{ profile.droit }}</p>
     </div>
 
     {% if request.user == profile.user %}
         <p id="compte_existant">
-            <a href="{% url 'profil:edit' %}">Modifier mon profil</a>
+            <a href="{% url 'profil:edit' %}">{% trans "Modifier mon profil" %}</a>
         </p>
 
         <form method="post" action="{% url 'profil:logout' %}">
             {% csrf_token %}
-            <button type="submit" id="bouton_submit">Se déconnecter</button>
+            <button type="submit" id="bouton_submit">{% trans "Se déconnecter" %}</button>
         </form>
     {% endif %}
 </div>
+{% endwith %}
 {% endblock %}

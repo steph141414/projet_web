@@ -230,7 +230,7 @@ footer{
 }
 
 .inscrire{
-    position:fixed;
+    position:absolute;
     width:110px;
     line-height:30px;
     background-color:var(--background3);
@@ -238,7 +238,7 @@ footer{
     text-align:center;
     text-decoration:none;
     border:2px solid black;
-    top:30px;
+    top:-65px;
     right:60px;
     border-radius: 8px;
 }
@@ -246,7 +246,7 @@ footer{
 
 
 #theme_toggle{
-    position:fixed;
+    position:absolute;
     top:12px;
     left:50px;
     width:70px;
