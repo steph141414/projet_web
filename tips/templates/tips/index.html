@@ -5,7 +5,6 @@
 
 {% block content %}
     <h2 class="centre">Tous nos tips</h2>
-    <a href="{% url 'accueil' %}" class="retour">Retour</a>
     {% for tip in tips %}
         <div class="tip">
             <h2 class="centre2">{{ tip.tip_title }}</h2>
