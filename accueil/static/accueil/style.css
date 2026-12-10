@@ -181,7 +181,7 @@ footer{
 
 .text_parent {
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+/*    -webkit-line-clamp: 5;*/
     -webkit-box-orient: vertical;
     overflow: hidden;
     margin: 0;
@@ -238,16 +238,32 @@ footer{
     text-decoration:none;
     border:2px solid black;
     top:30px;
-    right:110px;
+    right:251px;
+    border-radius: 8px;
+}
+
+.inscrire{
+    position:absolute;
+    width:7%;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:30px;
+    right:130px;
+    border-radius: 8px;
 }
 
 #theme_toggle{
-    position:absolute;
+    position:fixed;
     top:12px;
     left:50px;
     width:70px;
     height:70px;
     font-size:40px;
+    border-radius: 8px;
 }
 
 header{
@@ -280,4 +296,52 @@ footer {
     color: var(--text);
     position:relative;
     margin: auto;
+}
+
+nav{
+    position:relative;
+    text-decoration:none;
+    
+}
+
+#bouton_accueil_connecter{
+    position:absolute;
+    width:3%;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:30px;
+    right:70px;
+    border-radius: 8px;
+}
+
+#bouton_profil{
+    position:absolute;
+    width:7%;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:30px;
+    right:250px;
+    border-radius: 8px;
+}
+
+#bouton_deconnecter{
+    position:absolute;
+    width:7%;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:30px;
+    right:132px;
+    border-radius: 8px;
 }
