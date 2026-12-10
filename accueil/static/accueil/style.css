@@ -225,7 +225,7 @@ footer{
     text-decoration:none;
     border:2px solid black;
     top:30px;
-    right:270px;
+    right:290px;
 }
 
 .inscrire{
@@ -238,7 +238,7 @@ footer{
     text-decoration:none;
     border:2px solid black;
     top:30px;
-    right:110px;
+    right:130px;
 }
 
 #theme_toggle{
@@ -280,4 +280,23 @@ footer {
     color: var(--text);
     position:relative;
     margin: auto;
+}
+
+nav{
+    postion:relative;
+    text-decoration:none;
+    
+}
+
+#bouton_accueil{
+    position:absolute;
+    width:7%;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:30px;
+    right:130px;
 }
