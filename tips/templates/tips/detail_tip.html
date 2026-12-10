@@ -4,7 +4,6 @@
 {% block title %} retrouvez ici toutes les astuces {% endblock %}
 
 {% block content %}
-    <a href="{% url 'accueil' %}" class="retour">Retour</a>
     <div class="tip">
         <h2 class="centre2">{{ tip.tip_title }}</h2>
         <p class="tip_text">{{ tip.tip_text }}</p>
@@ -22,6 +21,7 @@
         </div>
     </div>
 {% endblock %}
+
 
 
 
