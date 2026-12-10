@@ -246,3 +246,13 @@ header{
 .infos{
     width:80%;
 }
+
+footer {
+    background-color: var(--background2);
+    padding: 20px 40px;
+    text-align: center;
+    border: 2px solid black;
+    color: var(--text);
+    position:relative;
+    margin: auto;
+}
