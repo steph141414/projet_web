@@ -24,12 +24,30 @@ class tip(models.Model) :
     def __str__(self):
         return self.tip_title
 
+class Commentary(models.Model):
+    tip = models.ForeignKey(
+        tip,
+        on_delete=models.CASCADE,
+        related_name='commentaries'
+    ) 
+
+    commentary_text=models.TextField(max_length=500)
+    publication_date=models.DateTimeField(auto_now_add=True)
+    nb_likes=models.IntegerField(default=0)
+
+    def __str__(self):
+        return f"Commentaire sur {self.tip.tip_title}"
+
+class Answer(models.Model):
+    commentary=models.ForeignKey(
+        Commentary,
+        on_delete=models.CASCADE,
+        related_name='answers'
+    )
+    answer_text=models.TextField(max_length=200)
+    publication_date=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Réponse au commentaire {self.commentary.id}"
 
 
-
-
-
-
-
-
-    
