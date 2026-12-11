@@ -5,27 +5,53 @@
 
 {% block content %}
     <h2 class="centre">Tous nos tips</h2>
+    <div class="pere_trier">
+        <form method="GET" action="{% url 'tips' %}" class="trier">
+            <input type="hidden" name="recherche" value="{{ recherche }}">
+            <label for="tri">Trier par :</label>
+
+            <select name="tri" id="tri" onchange="this.form.submit()" class="select_tri">
+                <option value="likes_desc" {% if tri == 'likes_desc' %}selected{% endif %}>
+                    Likes décroissants
+                </option>
+
+                <option value="likes_asc" {% if tri == 'likes_asc' %}selected{% endif %}>
+                    Likes croissants
+                </option>
+
+                <option value="date_desc" {% if tri == 'date_desc' %}selected{% endif %}>
+                    Plus récents
+                </option>
+
+                <option value="date_asc" {% if tri == 'date_asc' %}selected{% endif %}>
+                    Plus anciens
+                </option>
+            </select>
+        </form>
+    </div>
     {% for tip in tips %}
-        <div class="tip">
-            <h2 class="centre2">{{ tip.tip_title }}</h2>
-            <div class="tip_text">
-                <p class="text_parent">
-                    {{ tip.tip_text }}
-                </p>
-            </div>
-            <div class="tip_box">
-                <div class="infos">
-                    <p class="tip_date"><span class="italic">date de publication : </span> <span class="cadre">{{ tip.publication_date }}</span></p>
-                    <p class="nb_votes"><span class="italic">nombre de likes : </span> <span class="cadre">{{ tip.nb_votes }}</span></p>
-                    <p class="tip_date"> Jeu concerné : <span class="cadre">{{ tip.tip_game }}</span></p>
+        <a href="{% url 'detail_tip' tip.id %}" class="tip_link">
+            <div class="tip">
+                <h2 class="centre2">{{ tip.tip_title }}</h2>
+                <div class="tip_text">
+                    <p class="text_parent">
+                        {{ tip.tip_text }}
+                    </p>
                 </div>
-                {% if tip.img_tip %}
-                    <img src="{{ tip.img_tip.url }}" alt="Image du jeu" class="img_game"/>
-                {% else %}
-                    <p>Aucune image disponible.</p>
-                {% endif %}
+                <div class="tip_box">
+                    <div class="infos">
+                        <p class="tip_date"><span class="italic">date de publication : </span> <span class="cadre">{{ tip.publication_date }}</span></p>
+                        <p class="nb_votes"><span class="italic">nombre de likes : </span> <span class="cadre">{{ tip.nb_votes }}</span></p>
+                        <p class="tip_date"> Jeu concerné : <span class="cadre">{{ tip.tip_game }}</span></p>
+                    </div>
+                    {% if tip.img_tip %}
+                        <img src="{{ tip.img_tip.url }}" alt="Image du jeu" class="img_game"/>
+                    {% else %}
+                        <p>Aucune image disponible.</p>
+                    {% endif %}
+                </div>
             </div>
-        </div>
+        </a>
     {% endfor %}
 {% endblock %}
 

@@ -4,39 +4,41 @@
 {% block title %} Créer son forum {% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'post/style.css' %}">
+    <link rel="stylesheet" href="{% static 'accueil/style.css' %}">
 {% endblock %} 
 
 {% block content %}
-    <h1>vidéojeux.com</h1>
-    <h2>Créer un forum de discussion</h2>
-    <h2>Ajouter un tip</h2>
+    <a href="{% url 'accueil' %}" class="retour"><img src="/media/media/arrow.png" width="70px" height="70px" alt="flèche_retour" /></a>
+    <h2 class="centre">Créer un forum de discussion</h2>
+    <h2 class="centre">Ajouter une astuce</h2>
+    <div class="form2_div">
+        <form method="post" class="form2">
+            {% csrf_token %}
+            <div class="formulaire_post">
+                <label for="{{ contact_form.tip_title.id_for_label }}">Titre de votre astuce*</label>
+                {{ contact_form.tip_title }}
+                {{ contact_form.tip_title.errors }}
+            </div>
+            <div class="formulaire_post">
+                <label for="{{ contact_form.tip_game.id_for_label }}">Votre astuce concerne quel jeu*</label>
+                {{ contact_form.tip_game }}
+                {{ contact_form.tip_game.errors }}
+            </div>
+            <div class="formulaire_post">
+                <label for="{{ contact_form.tip_text.id_for_label }}">Votre (super) astuce*</label>
+                {{ contact_form.tip_text }}
+                {{ contact_form.tip_text.errors }}
+            </div>
+            <div class="formulaire_post">
+                <label for="{{ contact_form.img_tip.id_for_label }}">Une image pour illustrer si besoin</label>
+                {{ contact_form.img_tip }}
+                {{ contact_form.img_tip.errors }}
+            </div>
 
-    <form method="post">
-        {% csrf_token %}
-        <div class="formulaire_post">
-            <label for="{{ contact_form.tip_title.id_for_label }}">Titre de votre astuce*</label>
-            {{ contact_form.tip_title }}
-            {{ contact_form.tip_title.errors }}
-        </div>
-        <div class="formulaire_post">
-            <label for="{{ contact_form.tip_game.id_for_label }}">Votre astuce concerne quel jeu*</label>
-            {{ contact_form.tip_game }}
-            {{ contact_form.tip_game.errors }}
-        </div>
-        <div class="formulaire_post">
-            <label for="{{ contact_form.tip_text.id_for_label }}">Votre (super) astuce*</label>
-            {{ contact_form.tip_text }}
-            {{ contact_form.tip_text.errors }}
-        </div>
-        <div class="formulaire_post">
-            <label for="{{ contact_form.img_tip.id_for_label }}">Une image pour illustrer si besoin</label>
-            {{ contact_form.img_tip }}
-            {{ contact_form.img_tip.errors }}
-        </div>
-
-        <button type="submit">Publier</button>
-    </form>
+            <button type="submit">Publier</button>
+        </form>
+    </div>
+    <script src="{% static 'js/theme.js' %}"></script>
 {% endblock %}
 
 
