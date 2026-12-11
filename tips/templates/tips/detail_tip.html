@@ -41,7 +41,26 @@
             {% else %}
                 <p>{% trans "Aucune image disponible." %}</p>
             {% endif %}
-
         </div>
     </div>
+    <div class="Commentaries">
+        {% for commentary in tip.commentaries.all %}
+            <div class="commentary">
+                <p class="commentary_text">{{ commentary.commentary_text }}</p>
+                <div class="infos2">
+                    <p class="commentary_date">Publié le : <span class="cadre">{{ commentary.publication_date }}</span></p>
+                    <p class="nb_votes2">Nombre de likes : <span class="likes">{{ commentary.nb_likes }}</span></p>
+                </div>
+            </div>
+            <div class="answers">
+                {% for answer in commentary.answers.all %}
+                    <div class="answer">
+                        <p class="answer_text">{{ answer.answer_text }}</p>
+                        <p class="answer_date">Publié le <span class="cadre">{{ answer.publication_date }}</span></p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+
 {% endblock %}

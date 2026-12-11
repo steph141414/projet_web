@@ -25,3 +25,4 @@ def detail_tip(request, id):
     return render(request, 'tips/detail_tip.html', { 'tip' : tip2 })
 
 
+
