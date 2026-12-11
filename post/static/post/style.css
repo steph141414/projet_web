@@ -1,0 +1,84 @@
+h2 {
+    text-align: center;
+    padding: 15px;
+    margin: 20px auto;
+    border: 2px solid black;
+    font-size: 20;    
+    background-color: var(--background5);
+    border-radius: 12px;
+    max-width: 600px
+}
+
+form {
+    text-align: center;
+    padding: 15px;
+    margin: 20px auto;
+    border: 2px solid black;
+    font-size: 30px;    
+    background-color: var(--background3);
+    border-radius: 12px;
+    max-width: 1200px;
+    
+}
+
+.formulaire_post {
+    text-align: center;
+}
+
+#publier {
+    width: 10%;
+    padding: 15px;
+    margin: auto;
+    margin-top: 10px;
+    border: 2px solid black;
+    border-radius: 8px;
+    background-color: var(--background6);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 20px;
+    cursor: pointer;
+    text-shadow: 1px 1px 1px black;
+    transition: background-color 0.2s ease;
+}
+
+#publier:hover {
+    background-color: var(--background5);
+}
+
+#info {
+    margin-top: 10px;
+    font-size: 15px;
+    text-align: center;
+    color: var(--text);
+    opacity: 50%;
+}
+
+.formulaire_post input,
+.formulaire_post textarea,
+.formulaire_post select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid black;
+    background-color: var(--background6);
+    color: var(--text);
+    text-shadow: 1px 1px 1px black;
+}
+
+.formulaire_post input:focus,
+.formulaire_post textarea:focus,
+.formulaire_post select:focus {
+    outline: none;
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.25);
+}
+
+#nom-fichier {
+    margin-left: 10px;
+    font-size: 14px;
+    color: var(--text);
+    opacity: 50%;
+}
+
+

@@ -25,6 +25,7 @@ urlpatterns = [
     path('post/', include('post.urls')),
     path('profil/', include('profil.urls')),
     path('tips/', include('tips.urls')),
+    path('i18n/', include('django.conf.urls.i18n')),
 ]
 
 if settings.DEBUG:

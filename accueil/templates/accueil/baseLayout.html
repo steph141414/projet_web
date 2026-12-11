@@ -1,33 +1,63 @@
-<!DOCTYPE html >
-{% load static %}
-<html lang =" fr " >
-<head >
-    <meta charset =" utf -8 " >
-    <title >
-        {% block title %} {% endblock %}
-    </title >
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as AVAILABLE_LANGUAGES %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <title>
+        {% block title %}{% endblock %}
+    </title>
     {% block styles %}
-        <link rel ="stylesheet" href ="{% static 'accueil/style.css' %}">
+        <link rel="stylesheet" href="{% static 'accueil/style.css' %}">
     {% endblock %}
     {% block extra_css %}{% endblock %}
     {% block js %}
-        <script type ="text/javascript" src=" {% static 'accueil/myscript.js' %} " ></script>
+        <script type="text/javascript" src="{% static 'accueil/myscript.js' %}"></script>
     {% endblock %}
-</head >
+</head>
 
+<body>
+    <header>
+        <h1>{% trans "VidéoJeux.com" %}</h1>
+    </header>
+    <section>
+        <button id="theme_toggle" aria-label="{% trans 'Changer de thème' %}">☀️</button>
+        <nav>
+            <a id="bouton_accueil_connecter" href="{% url 'accueil' %}" aria-label="{% trans 'Accueil' %}">⌂</a>
+            {% if user.is_authenticated %}
+                <a id="bouton_profil" href="{% url 'profil:detail' user.username %}">{% trans "Mon profil" %}</a>
+                <form method="post" action="{% url 'profil:logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button id="bouton_deconnecter" type="submit">{% trans "Se déconnecter" %}</button>
+                </form>
+            {% else %}
+                <a class="connecter" href="{% url 'profil:login' %}">{% trans "Se connecter" %}</a>
+                <a class="inscrire" href="{% url 'profil:signup' %}">{% trans "S'inscrire" %}</a>
+            {% endif %}
+        </nav>
+    </section>
+    <section>
+        <form id="language_form" action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <select name="language" aria-label="{% trans 'Langue' %}">
+                        {% for code, name in AVAILABLE_LANGUAGES %}
+                            <option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>
+                                {{ name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">{% trans "Valider" %}</button>
+                </form>
+        </section>                
+        <section>
+            {% block content %}{% endblock %}
+        </section>
 
-<body >
-    <header >
-        <h1 > Vidéojeux.com </h1 >
-    </header >
-    <section >
-        <button id="theme_toggle">☀️</button>
-        {% block content %} {% endblock %}
-    </section >
-    <footer >
-        Réalisé par Fehratovic, Penquerc'h, Blatt
-    </footer >
+    <footer>
+        {% trans "Réalisé par" %} Fehratovic, Penquerc'h, Blatt
+    </footer>
     <script src="{% static 'js/theme.js' %}"></script>
-</body >
-</html >
-
+</body>
+</html>

@@ -1,7 +1,8 @@
-{% extends "tips/baseLayout.html" %}
-{% load static %}
 
-{% block title %} retrouvez ici toutes les astuces {% endblock %}
+{% extends "tips/baseLayout.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Retrouvez ici toutes les astuces" %}{% endblock %}
 
 {% block content %}
     <h2 class="centre">Tous nos tips</h2>
@@ -54,5 +55,3 @@
         </a>
     {% endfor %}
 {% endblock %}
-
-

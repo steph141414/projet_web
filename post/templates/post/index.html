@@ -1,46 +1,63 @@
 {% extends "accueil/baseLayout.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %} Créer son forum {% endblock %}
+{% block title %}{% trans "Créer son forum" %}{% endblock %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'accueil/style.css' %}">
-{% endblock %} 
-
-{% block content %}
-    <a href="{% url 'accueil' %}" class="retour"><img src="/media/media/arrow.png" width="70px" height="70px" alt="flèche_retour" /></a>
-    <h2 class="centre">Créer un forum de discussion</h2>
-    <h2 class="centre">Ajouter une astuce</h2>
-    <div class="form2_div">
-        <form method="post" class="form2">
-            {% csrf_token %}
-            <div class="formulaire_post">
-                <label for="{{ contact_form.tip_title.id_for_label }}">Titre de votre astuce*</label>
-                {{ contact_form.tip_title }}
-                {{ contact_form.tip_title.errors }}
-            </div>
-            <div class="formulaire_post">
-                <label for="{{ contact_form.tip_game.id_for_label }}">Votre astuce concerne quel jeu*</label>
-                {{ contact_form.tip_game }}
-                {{ contact_form.tip_game.errors }}
-            </div>
-            <div class="formulaire_post">
-                <label for="{{ contact_form.tip_text.id_for_label }}">Votre (super) astuce*</label>
-                {{ contact_form.tip_text }}
-                {{ contact_form.tip_text.errors }}
-            </div>
-            <div class="formulaire_post">
-                <label for="{{ contact_form.img_tip.id_for_label }}">Une image pour illustrer si besoin</label>
-                {{ contact_form.img_tip }}
-                {{ contact_form.img_tip.errors }}
-            </div>
-
-            <button type="submit">Publier</button>
-        </form>
-    </div>
-    <script src="{% static 'js/theme.js' %}"></script>
 {% endblock %}
 
+{% block content %}
+    <h2>{% trans "Créer son forum de discussion" %}</h2>
 
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="formulaire_post">
+            <label for="{{ contact_form.tip_title.id_for_label }}">{% trans "Titre de votre astuce*" %}</label>
+            {{ contact_form.tip_title }}
+            {{ contact_form.tip_title.errors }}
+        </div>
+        <div class="formulaire_post">
+            <label for="{{ contact_form.tip_game.id_for_label }}">{% trans "Votre astuce concerne quel jeu*" %}</label>
+            {{ contact_form.tip_game }}
+            {{ contact_form.tip_game.errors }}
+        </div>
+        <div class="formulaire_post">
+            <label for="{{ contact_form.tip_text.id_for_label }}" class="visually-hidden">{% trans "Texte de votre astuce" %}</label>
+            {{ contact_form.tip_text }}
+            {{ contact_form.tip_text.errors }}
+        </div>
+        <div class="formulaire_post" id="form_image">
+            <p>{% trans "Image de l'astuce*" %}</p>
+            <div style="display: none;">
+                {{ contact_form.img_tip }}
+            </div>
+            <label for="{{ contact_form.img_tip.id_for_label }}" class="btn-fichier">
+                {% trans "Choisir une image" %}
+            </label>
+            <span id="nom-fichier">{% trans "Aucun fichier sélectionné" %}</span>
 
+            {{ contact_form.img_tip.errors }}
+        </div>
 
+        <script>
+            const inputFichier = document.getElementById('{{ contact_form.img_tip.id_for_label }}');
+            const texteFichier = document.getElementById('nom-fichier');
+            const texteAucunFichier = "{% trans 'Aucun fichier sélectionné' %}";
+
+            inputFichier.addEventListener('change', function() {
+                if (this.files && this.files.length > 0) {
+                    texteFichier.textContent = this.files[0].name;
+                } else {
+                    texteFichier.textContent = texteAucunFichier;
+                }
+            });
+        </script>
+
+        <button type="submit" id="publier">{% trans "Publier" %}</button>
+
+        <div id="info">
+            <p>{% trans "Les champs contenant un astérisque * sont obligatoires" %}</p>
+        </div>
+    </form>
+{% endblock %}

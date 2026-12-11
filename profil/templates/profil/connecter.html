@@ -1,10 +1,11 @@
 {% extends "profil/baseLayout.html" %}
+{% load i18n %}
 
-{% block title %}Connexion — Forum Jeux Vidéo{% endblock %}
+{% block title %}{% trans "Connexion " %}{% endblock %}
 
 {% block content %}
 <div class="bloc_authentification">
-    <h1>Connexion</h1>
+    <h1>{% trans "Connexion" %}</h1>
 
     <form method="post" class="formulaire">
         {% csrf_token %}
@@ -16,7 +17,7 @@
         {% endif %}
 
         <div class="formulaire">
-            <label for="{{ form.username.id_for_label }}">Pseudo (identifiant)</label>
+            <label for="{{ form.username.id_for_label }}">{% trans "Pseudo (identifiant)" %}</label>
             {{ form.username }}
             {% if form.username.errors %}
                 <div class="aides">{{ form.username.errors }}</div>
@@ -24,18 +25,18 @@
         </div>
 
         <div class="formulaire">
-            <label for="{{ form.password.id_for_label }}">Mot de passe</label>
+            <label for="{{ form.password.id_for_label }}">{% trans "Mot de passe" %}</label>
             {{ form.password }}
             {% if form.password.errors %}
                 <div class="aides">{{ form.password.errors }}</div>
             {% endif %}
         </div>
 
-        <button type="submit" id="bouton_submit">Se connecter</button>
+        <button type="submit" id="bouton_submit">{% trans "Se connecter" %}</button>
     </form>
 
     <p id="compte_existant">
-        Pas encore de compte ? <a href="{% url 'profil:signup' %}">S'inscrire</a>
+        {% trans "Pas encore de compte ?" %} <a href="{% url 'profil:signup' %}">{% trans "S'inscrire" %}</a>
     </p>
 </div>
 {% endblock %}

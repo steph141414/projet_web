@@ -1,0 +1,261 @@
+# English translation for Vidéojeux.com
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 14:20+0100\n"
+"PO-Revision-Date: 2026-12-10 14:14+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accueil/templates/accueil/baseLayout.html:25
+msgid "Changer de thème"
+msgstr "Change theme"
+
+#: accueil/templates/accueil/baseLayout.html:27
+msgid "Accueil"
+msgstr "Home"
+
+#: accueil/templates/accueil/baseLayout.html:29
+msgid "Mon profil"
+msgstr "My profile"
+
+#: accueil/templates/accueil/baseLayout.html:32
+msgid "Se déconnecter"
+msgstr "Log out"
+
+#: accueil/templates/accueil/baseLayout.html:35
+msgid "Se connecter"
+msgstr "Log in"
+
+#: accueil/templates/accueil/baseLayout.html:36
+msgid "S'inscrire"
+msgstr "Register"
+
+#: accueil/templates/accueil/baseLayout.html:43
+msgid "Langue"
+msgstr "Language"
+
+#: accueil/templates/accueil/baseLayout.html:50
+msgid "Valider"
+msgstr "Apply"
+
+#: accueil/templates/accueil/baseLayout.html:57
+msgid "Réalisé par"
+msgstr "Created by"
+
+#: accueil/templates/accueil/baseLayout.html:22
+msgid "VidéoJeux.com"
+msgstr "GamesVideo.com"
+
+#: config/settings.py:133
+msgid "Français"
+msgstr "Français"
+
+#: config/settings.py:134
+msgid "English"
+msgstr "English"
+
+#: config/settings.py:135
+msgid "Deutsch"
+msgstr "Deutsch"
+
+
+#pour la page index.html
+
+msgid "Accueil du forum"
+msgstr "Forum home"
+
+msgid "Rechercher un forum"
+msgstr "Search for a forum"
+
+msgid "Forum les plus récents"
+msgstr "Most recent forums"
+
+msgid "Jeux avec le plus d'astuces"
+msgstr "Games with the most tips"
+
+msgid "Image de %(name)s"
+msgstr "Image of %(name)s"
+
+msgid "Tous les forums"
+msgstr "All forums"
+
+msgid "Créer mon forum de discussion"
+msgstr "Create my discussion forum"
+
+
+#index post 
+msgid "Créer son forum"
+msgstr "Create your forum"
+
+msgid "Créer son forum de discussion"
+msgstr "Create your discussion forum"
+
+msgid "Titre de votre astuce*"
+msgstr "Title of your tip*"
+
+msgid "Votre astuce concerne quel jeu*"
+msgstr "Which game is your tip about?*"
+
+msgid "Texte de votre astuce"
+msgstr "Text of your tip"
+
+msgid "Image de l'astuce*"
+msgstr "Tip image*"
+
+msgid "Choisir une image"
+msgstr "Choose an image"
+
+msgid "Aucun fichier sélectionné"
+msgstr "No file selected"
+
+msgid "Publier"
+msgstr "Publish"
+
+msgid "Les champs contenant un astérisque * sont obligatoires"
+msgstr "Fields marked with an asterisk * are required"
+
+#page connexion
+
+
+msgid "Connexion"
+msgstr "Log in"
+
+msgid "Pseudo (identifiant)"
+msgstr "Username"
+
+msgid "Mot de passe"
+msgstr "Password"
+
+msgid "Pas encore de compte ?"
+msgstr "Don't have an account yet?"
+
+
+#page inscription 
+msgid "Inscription"
+msgstr "Sign up"
+
+msgid "Créer un compte joueur"
+msgstr "Create a player account"
+
+msgid "50 caractères maximum. Lettres, chiffres et @/./+/-/_ uniquement."
+msgstr "50 characters maximum. Letters, digits and @/./+/-/_ only."
+
+msgid "Adresse e-mail"
+msgstr "Email address"
+
+msgid "Au moins 8 caractères."
+msgstr "At least 8 characters."
+
+msgid "Ne doit pas être trop proche de vos informations personnelles."
+msgstr "Must not be too similar to your personal information."
+
+msgid "Ne doit pas être un mot de passe courant ni uniquement composé de chiffres."
+msgstr "Must not be a commonly used password or entirely numeric."
+
+msgid "Confirmation du mot de passe"
+msgstr "Password confirmation"
+
+msgid "Saisissez le même mot de passe que ci-dessus pour vérification."
+msgstr "Enter the same password as above for verification."
+
+msgid "Déjà un compte ?"
+msgstr "Already have an account?"
+
+#page details
+
+#, python-format
+msgid "Profil de %(nom)s"
+msgstr "%(nom)s's profile"
+
+#, python-format
+msgid "Avatar de %(nom)s"
+msgstr "Avatar of %(nom)s"
+
+msgid "Non renseignée"
+msgstr "Not provided"
+
+msgid "Aucune biographie pour le moment."
+msgstr "No biography yet."
+
+msgid "Aucun avatar défini."
+msgstr "No avatar set."
+
+msgid "Plateforme préférée"
+msgstr "Favorite platform"
+
+msgid "Langue parlée"
+msgstr "Spoken language"
+
+msgid "Biographie"
+msgstr "Biography"
+
+msgid "Date d'inscription"
+msgstr "Registration date"
+
+msgid "Dernière connexion"
+msgstr "Last login"
+
+msgid "Droits"
+msgstr "Permissions"
+
+
+
+#page Edit
+msgid "Modifier mon profil"
+msgstr "Edit my profile"
+
+msgid "Pseudo joueur"
+msgstr "Player name"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Avatar actuel :"
+msgstr "Current avatar:"
+
+msgid "Avatar actuel"
+msgstr "Current avatar"
+
+msgid "Enregistrer"
+msgstr "Save"
+
+msgid "Retour au profil"
+msgstr "Back to profile"
+
+# Page baseLayout
+msgid "Flèche de retour"
+msgstr "Back arrow"
+
+
+# Page détail d'une astuce
+
+msgid "Retrouvez ici toutes les astuces"
+msgstr "Find all the tips here"
+
+msgid "Date de publication :"
+msgstr "Publication date:"
+
+msgid "Nombre de likes :"
+msgstr "Number of likes:"
+
+msgid "Jeu concerné :"
+msgstr "Related game:"
+
+msgid "Image du jeu"
+msgstr "Game image"
+
+msgid "Aucune image disponible."
+msgstr "No image available."
+
+
+# Page liste des astuces
+
+msgid "Tous nos tips"
+msgstr "All our tips"

@@ -1,0 +1,259 @@
+# German translation for Vidéojeux.com
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 14:20+0100\n"
+"PO-Revision-Date: 2026-12-10 14:20+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accueil/templates/accueil/baseLayout.html:22
+msgid "VidéoJeux.com"
+msgstr "SpielenVideo.com"
+
+#: accueil/templates/accueil/baseLayout.html:25
+msgid "Changer de thème"
+msgstr "Design wechseln"
+
+#: accueil/templates/accueil/baseLayout.html:27
+msgid "Accueil"
+msgstr "Startseite"
+
+#: accueil/templates/accueil/baseLayout.html:29
+msgid "Mon profil"
+msgstr "Mein Profil"
+
+#: accueil/templates/accueil/baseLayout.html:32
+msgid "Se déconnecter"
+msgstr "Abmelden"
+
+#: accueil/templates/accueil/baseLayout.html:35
+msgid "Se connecter"
+msgstr "Anmelden"
+
+#: accueil/templates/accueil/baseLayout.html:36
+msgid "S'inscrire"
+msgstr "Registrieren"
+
+#: accueil/templates/accueil/baseLayout.html:43
+msgid "Langue"
+msgstr "Sprache"
+
+#: accueil/templates/accueil/baseLayout.html:50
+msgid "Valider"
+msgstr "Übernehmen"
+
+#: accueil/templates/accueil/baseLayout.html:57
+msgid "Réalisé par"
+msgstr "Erstellt von"
+
+#: config/settings.py:133
+msgid "Français"
+msgstr "Français"
+
+#: config/settings.py:134
+msgid "English"
+msgstr "English"
+
+#: config/settings.py:135
+msgid "Deutsch"
+msgstr "Deutsch"
+
+
+#pour la page index.html
+msgid "Accueil du forum"
+msgstr "Forum-Startseite"
+
+msgid "Rechercher un forum"
+msgstr "Forum suchen"
+
+msgid "Forum les plus récents"
+msgstr "Neueste Foren"
+
+msgid "Jeux avec le plus d'astuces"
+msgstr "Spiele mit den meisten Tipps"
+
+#, python-format
+msgid "Image de %(name)s"
+msgstr "Bild von %(name)s"
+
+msgid "Tous les forums"
+msgstr "Alle Foren"
+
+msgid "Créer mon forum de discussion"
+msgstr "Mein Diskussionsforum erstellen"
+
+# post index
+
+msgid "Créer son forum"
+msgstr "Forum erstellen"
+
+msgid "Créer son forum de discussion"
+msgstr "Diskussionsforum erstellen"
+
+msgid "Titre de votre astuce*"
+msgstr "Titel Ihres Tipps*"
+
+msgid "Votre astuce concerne quel jeu*"
+msgstr "Zu welchem Spiel gehört Ihr Tipp?*"
+
+msgid "Texte de votre astuce"
+msgstr "Text Ihres Tipps"
+
+msgid "Image de l'astuce*"
+msgstr "Bild zum Tipp*"
+
+msgid "Choisir une image"
+msgstr "Bild auswählen"
+
+msgid "Aucun fichier sélectionné"
+msgstr "Keine Datei ausgewählt"
+
+msgid "Publier"
+msgstr "Veröffentlichen"
+
+msgid "Les champs contenant un astérisque * sont obligatoires"
+msgstr "Felder mit einem Sternchen * sind Pflichtfelder"
+
+#page connexion
+
+
+msgid "Connexion"
+msgstr "Anmeldung"
+
+msgid "Pseudo (identifiant)"
+msgstr "Benutzername"
+
+msgid "Mot de passe"
+msgstr "Passwort"
+
+msgid "Pas encore de compte ?"
+msgstr "Noch kein Konto?"
+
+#page inscription
+
+msgid "Inscription"
+msgstr "Registrierung"
+
+msgid "Créer un compte joueur"
+msgstr "Spielerkonto erstellen"
+
+msgid "50 caractères maximum. Lettres, chiffres et @/./+/-/_ uniquement."
+msgstr "Maximal 50 Zeichen. Nur Buchstaben, Ziffern und @/./+/-/_ erlaubt."
+
+msgid "Adresse e-mail"
+msgstr "E-Mail-Adresse"
+
+msgid "Au moins 8 caractères."
+msgstr "Mindestens 8 Zeichen."
+
+msgid "Ne doit pas être trop proche de vos informations personnelles."
+msgstr "Darf nicht zu ähnlich zu Ihren persönlichen Daten sein."
+
+msgid "Ne doit pas être un mot de passe courant ni uniquement composé de chiffres."
+msgstr "Darf kein häufig verwendetes Passwort und nicht rein numerisch sein."
+
+msgid "Confirmation du mot de passe"
+msgstr "Passwort bestätigen"
+
+msgid "Saisissez le même mot de passe que ci-dessus pour vérification."
+msgstr "Geben Sie zur Bestätigung dasselbe Passwort wie oben erneut ein."
+
+msgid "Déjà un compte ?"
+msgstr "Bereits ein Konto?"
+
+#page detail 
+#, python-format
+msgid "Profil de %(nom)s"
+msgstr "Profil von %(nom)s"
+
+#, python-format
+msgid "Avatar de %(nom)s"
+msgstr "Avatar von %(nom)s"
+
+msgid "Non renseignée"
+msgstr "Nicht angegeben"
+
+msgid "Aucune biographie pour le moment."
+msgstr "Noch keine Biografie."
+
+msgid "Aucun avatar défini."
+msgstr "Kein Avatar festgelegt."
+
+msgid "Plateforme préférée"
+msgstr "Bevorzugte Plattform"
+
+msgid "Langue parlée"
+msgstr "Gesprochene Sprache"
+
+msgid "Biographie"
+msgstr "Biografie"
+
+msgid "Date d'inscription"
+msgstr "Registrierungsdatum"
+
+msgid "Dernière connexion"
+msgstr "Letzte Anmeldung"
+
+msgid "Droits"
+msgstr "Berechtigungen"
+
+msgid "Modifier mon profil"
+msgstr "Mein Profil bearbeiten"
+
+#page edit 
+
+
+msgid "Pseudo joueur"
+msgstr "Spielername"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Avatar actuel :"
+msgstr "Aktueller Avatar:"
+
+msgid "Avatar actuel"
+msgstr "Aktueller Avatar"
+
+msgid "Enregistrer"
+msgstr "Speichern"
+
+msgid "Retour au profil"
+msgstr "Zurück zum Profil"
+
+# Page baseLayout
+msgid "Flèche de retour"
+msgstr "Zurück-Pfeil"
+
+
+# Page détail d'une astuce
+
+msgid "Retrouvez ici toutes les astuces"
+msgstr "Hier finden Sie alle Tipps"
+
+msgid "Date de publication :"
+msgstr "Veröffentlichungsdatum:"
+
+msgid "Nombre de likes :"
+msgstr "Anzahl der Likes:"
+
+msgid "Jeu concerné :"
+msgstr "Zugehöriges Spiel:"
+
+msgid "Image du jeu"
+msgstr "Spielbild"
+
+msgid "Aucune image disponible."
+msgstr "Kein Bild verfügbar."
+
+# Page liste des astuces
+
+msgid "Tous nos tips"
+msgstr "Alle unsere Tipps"

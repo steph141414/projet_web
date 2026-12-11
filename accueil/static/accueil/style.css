@@ -198,7 +198,7 @@ footer{
 
 .text_parent {
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+/*    -webkit-line-clamp: 5;*/
     -webkit-box-orient: vertical;
     overflow: hidden;
     margin: 0;
@@ -233,30 +233,34 @@ footer{
 }
 
 .connecter{
-    position:fixed;
-    width:7%;
-    line-height:30px;
-    background-color:var(--background6);
-    color:var(--text);
-    text-align:center;
-    text-decoration:none;
-    border:2px solid black;
-    top:30px;
-    right:270px;
-}
-
-.inscrire{
-    position:fixed;
-    width:7%;
+    position:absolute;
+    width:110px;
     line-height:30px;
     background-color:var(--background3);
     color:var(--text);
     text-align:center;
     text-decoration:none;
     border:2px solid black;
-    top:30px;
-    right:110px;
+    top:-64px;
+    right:178px;
+    border-radius: 8px;
 }
+
+.inscrire{
+    position:absolute;
+    width:110px;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:-65px;
+    right:60px;
+    border-radius: 8px;
+}
+
+
 
 #theme_toggle{
     position:absolute;
@@ -265,6 +269,8 @@ footer{
     width:70px;
     height:70px;
     font-size:40px;
+    border-radius: 8px;
+    background-color:var(--background3);
 }
 
 header{
@@ -339,4 +345,51 @@ footer {
     display:flex;
     width:100%;
     align-items: center;
+}
+nav{
+    position:relative;
+    text-decoration:none;
+    
+}
+
+#bouton_accueil_connecter{
+    position:absolute;
+    width:30px;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:-65px;
+    right:20px;
+    border-radius: 8px;
+}
+
+#bouton_profil{
+    position:absolute;
+    width:7%;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:-65px;
+    right:180px;
+    border-radius: 8px;
+}
+
+#bouton_deconnecter{
+    position:absolute;
+    width:110px;
+    line-height:30px;
+    background-color:var(--background3);
+    color:var(--text);
+    text-align:center;
+    text-decoration:none;
+    border:2px solid black;
+    top:-65px;
+    right:60px;
+    border-radius: 8px;
 }
