@@ -1,25 +1,37 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from post.models import Commentary, Answer, tip
+from post.models import Commentary, Answer, tip, Game
 from post.forms import AnswerForm, CommentaryForm
 
 # Create your views here.
 def index(request):
-    tips=tip.objects.all()
-    recherche=request.GET.get('recherche','')
-    tri=request.GET.get('tri','likes_desc')
-    if recherche :
-        tips=tips.filter(tip_title__icontains=recherche)
+    tips = tip.objects.all()
+    jeux = Game.objects.all().order_by('game_name')
+    recherche = request.GET.get('recherche', '')
+    tri = request.GET.get('tri', 'likes_desc')
+    jeu_selectionne = request.GET.get('jeu', '')
 
-    if tri=='likes_desc':
-        tips=tips.order_by('-nb_votes')
-    elif tri=='likes_asc':
-        tips=tips.order_by('nb_votes')
-    elif tri=='date_desc':
-        tips=tips.order_by('-publication_date')
-    elif tri=='date_desc':
-        tips=tips.order_by('publication_date')
-    
-    return render(request, 'tips/index.html', { 'tips': tips , 'recherche':recherche, 'tri':tri})
+    if recherche:
+        tips = tips.filter(tip_title__icontains=recherche)
+
+    if jeu_selectionne:
+        tips = tips.filter(tip_game__id=jeu_selectionne)
+
+    if tri == 'likes_desc':
+        tips = tips.order_by('-nb_votes')
+    elif tri == 'likes_asc':
+        tips = tips.order_by('nb_votes')
+    elif tri == 'date_desc':
+        tips = tips.order_by('-publication_date')
+    elif tri == 'date_asc':
+        tips = tips.order_by('publication_date')
+
+    return render(request, 'tips/index.html', {
+        'tips': tips,
+        'jeux': jeux,
+        'recherche': recherche,
+        'tri': tri,
+        'jeu_selectionne': jeu_selectionne,
+    })
 
 def detail_tip(request, id):
     tip2=get_object_or_404(tip, id=id)

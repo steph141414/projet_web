@@ -675,3 +675,52 @@ nav{
 .img_galerie:hover {
     transform: scale(1.05);
 }
+
+#language_form {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 0 50px;
+    padding: 6px 12px;
+    background-color: var(--background3);
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow: 3px 3px 0px black;
+}
+
+#language_form select {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 8px;
+    background-color: var(--background6);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 1px 1px 1px black;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#language_form select:hover,
+#language_form select:focus {
+    outline: none;
+    background-color: var(--background5);
+    border-color: var(--text);
+}
+
+#language_form button {
+    padding: 6px 12px;
+    border: 2px solid black;
+    border-radius: 8px;
+    background-color: var(--background6);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 1px 1px 1px black;
+    transition: background-color 0.2s ease;
+}
+
+#language_form button:hover {
+    background-color: var(--background5);
+}

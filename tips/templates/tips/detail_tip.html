@@ -58,7 +58,7 @@
     </div>
 
     <div class="pere_add_comment">
-        <a href="{% url 'add_commentary' tip.id %}" class="add_comment">Ajouter un commentaire</a>
+        <a href="{% url 'add_commentary' tip.id %}" class="add_comment">{% trans "Ajouter un commentaire" %}</a>
     </div>
 
     <div class="Commentaries">
@@ -67,17 +67,17 @@
                 <p class="commentary_text">{{ commentary.commentary_text }}</p>
                 <div class="bottom_commentary">
                     <div class="infos2">
-                        <p class="commentary_date">Publié le : <span class="cadre">{{ commentary.publication_date }}</span> Par <span class="cadre">{{ commentary.profile }}</span></p>
-                        <p class="nb_votes2">Nombre de likes : <span class="cadre">{{ commentary.nb_likes }}</span></p>
+                        <p class="commentary_date">{% trans "Publié le :" %} <span class="cadre">{{ commentary.publication_date }}</span> {% trans "Par" %} <span class="cadre">{{ commentary.profile }}</span></p>
+                        <p class="nb_votes2">{% trans "Nombre de likes :" %} <span class="cadre">{{ commentary.nb_likes }}</span></p>
                     </div>
-                    <a href="{% url 'add_answer' commentary.id %}"> Ajouter une réponse</a>
+                    <a href="{% url 'add_answer' commentary.id %}">{% trans "Ajouter une réponse" %}</a>
                 </div>
             </div>
             <div class="answers">
                 {% for answer in commentary.answers.all %}
                     <div class="answer">
                         <p class="answer_text">{{ answer.answer_text }}</p>
-                        <p class="answer_date">Publié le <span class="cadre">{{ answer.publication_date }}</span> Par <span class="cadre">{{ answer.profile }}</span></p>
+                        <p class="answer_date">{% trans "Publié le" %} <span class="cadre">{{ answer.publication_date }}</span> {% trans "Par" %} <span class="cadre">{{ answer.profile }}</span></p>
                     </div>
                 {% endfor %}
             </div>

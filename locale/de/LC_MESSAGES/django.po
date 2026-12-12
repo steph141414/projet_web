@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:20+0100\n"
-"PO-Revision-Date: 2026-12-10 14:20+0100\n"
+"POT-Creation-Date: 2026-12-12 20:08+0000\n"
+"PO-Revision-Date: 2026-12-12 21:05+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -13,45 +13,105 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: accueil/templates/accueil/baseLayout.html:22
+#: accueil/templates/accueil/baseLayout.html:23
+#: profil/templates/profil/baseLayout.html:17
+#: tips/templates/tips/baseLayout.html:22 tout_le_code.txt:64
+#: tout_le_code.txt:1639 tout_le_code.txt:2133
 msgid "VidéoJeux.com"
 msgstr "SpielenVideo.com"
 
-#: accueil/templates/accueil/baseLayout.html:25
+#: accueil/templates/accueil/baseLayout.html:26
+#: profil/templates/profil/baseLayout.html:22
+#: tips/templates/tips/baseLayout.html:27 tout_le_code.txt:67
+#: tout_le_code.txt:1644 tout_le_code.txt:2138
 msgid "Changer de thème"
 msgstr "Design wechseln"
 
-#: accueil/templates/accueil/baseLayout.html:27
+#: accueil/templates/accueil/baseLayout.html:28
+#: profil/templates/profil/baseLayout.html:19
+#: tips/templates/tips/baseLayout.html:34 tout_le_code.txt:69
+#: tout_le_code.txt:1651 tout_le_code.txt:2135
 msgid "Accueil"
 msgstr "Startseite"
 
-#: accueil/templates/accueil/baseLayout.html:29
+#: accueil/templates/accueil/baseLayout.html:30
+#: tips/templates/tips/baseLayout.html:42 tout_le_code.txt:71
+#: tout_le_code.txt:1659
 msgid "Mon profil"
 msgstr "Mein Profil"
 
-#: accueil/templates/accueil/baseLayout.html:32
+#: accueil/templates/accueil/baseLayout.html:33
+#: profil/templates/profil/detail.html:57
+#: tips/templates/tips/baseLayout.html:50 tout_le_code.txt:74
+#: tout_le_code.txt:1667 tout_le_code.txt:1994
 msgid "Se déconnecter"
 msgstr "Abmelden"
 
-#: accueil/templates/accueil/baseLayout.html:35
+#: accueil/templates/accueil/baseLayout.html:36
+#: profil/templates/profil/connecter.html:35
+#: profil/templates/profil/inscription.html:57
+#: tips/templates/tips/baseLayout.html:57 tout_le_code.txt:77
+#: tout_le_code.txt:1674 tout_le_code.txt:1933 tout_le_code.txt:2035
 msgid "Se connecter"
 msgstr "Anmelden"
 
-#: accueil/templates/accueil/baseLayout.html:36
+#: accueil/templates/accueil/baseLayout.html:37
+#: profil/templates/profil/connecter.html:39
+#: profil/templates/profil/inscription.html:53
+#: tips/templates/tips/baseLayout.html:61 tout_le_code.txt:78
+#: tout_le_code.txt:1678 tout_le_code.txt:1929 tout_le_code.txt:2039
 msgid "S'inscrire"
 msgstr "Registrieren"
 
-#: accueil/templates/accueil/baseLayout.html:43
+#: accueil/templates/accueil/baseLayout.html:46
+#: profil/templates/profil/baseLayout.html:30
+#: tips/templates/tips/baseLayout.html:72 tout_le_code.txt:86
+#: tout_le_code.txt:1696 tout_le_code.txt:2145
 msgid "Langue"
 msgstr "Sprache"
 
-#: accueil/templates/accueil/baseLayout.html:50
-msgid "Valider"
-msgstr "Übernehmen"
-
-#: accueil/templates/accueil/baseLayout.html:57
+#: accueil/templates/accueil/baseLayout.html:60
+#: profil/templates/profil/baseLayout.html:43
+#: tips/templates/tips/baseLayout.html:93 tout_le_code.txt:101
+#: tout_le_code.txt:1724 tout_le_code.txt:2159
 msgid "Réalisé par"
 msgstr "Erstellt von"
+
+# pour la page index.html
+#: accueil/templates/accueil/index.html:4 tout_le_code.txt:5
+msgid "Accueil du forum"
+msgstr "Forum-Startseite"
+
+#: accueil/templates/accueil/index.html:11
+#: accueil/templates/accueil/index.html:12 tout_le_code.txt:12
+#: tout_le_code.txt:13
+msgid "Rechercher un forum"
+msgstr "Forum suchen"
+
+#: accueil/templates/accueil/index.html:13
+msgid "Rechercher"
+msgstr "Suchen"
+
+#: accueil/templates/accueil/index.html:16 tout_le_code.txt:17
+msgid "Forum les plus récents"
+msgstr "Neueste Foren"
+
+#: accueil/templates/accueil/index.html:24 tout_le_code.txt:25
+msgid "Jeux avec le plus d'astuces"
+msgstr "Spiele mit den meisten Tipps"
+
+#: accueil/templates/accueil/index.html:28 tout_le_code.txt:29
+#, python-format
+msgid "Image de %(name)s"
+msgstr "Bild von %(name)s"
+
+#: accueil/templates/accueil/index.html:35 tout_le_code.txt:36
+msgid "Tous les forums"
+msgstr "Alle Foren"
+
+#: accueil/templates/accueil/index.html:36 tout_le_code.txt:37
+msgid "Créer mon forum de discussion"
+msgstr "Mein Diskussionsforum erstellen"
 
 #: config/settings.py:133
 msgid "Français"
@@ -65,195 +125,333 @@ msgstr "English"
 msgid "Deutsch"
 msgstr "Deutsch"
 
+#: post/templates/post/add_game.html:4 post/templates/post/index.html:31
+#: tout_le_code.txt:690 tout_le_code.txt:775
+msgid "Ajouter un jeu"
+msgstr "Spiel hinzufügen"
 
-#pour la page index.html
-msgid "Accueil du forum"
-msgstr "Forum-Startseite"
+#: post/templates/post/add_game.html:15 tout_le_code.txt:701
+msgid "Ajouter un nouveau jeu"
+msgstr "Neues Spiel hinzufügen"
 
-msgid "Rechercher un forum"
-msgstr "Forum suchen"
+#: post/templates/post/add_game.html:27 tout_le_code.txt:713
+msgid "Nom du jeu*"
+msgstr "Spielname*"
 
-msgid "Forum les plus récents"
-msgstr "Neueste Foren"
+#: post/templates/post/add_game.html:33 tips/templates/tips/detail_tip.html:53
+#: tips/templates/tips/index.html:50 tout_le_code.txt:719 tout_le_code.txt:1582
+msgid "Image du jeu"
+msgstr "Spielbild"
 
-msgid "Jeux avec le plus d'astuces"
-msgstr "Spiele mit den meisten Tipps"
-
-#, python-format
-msgid "Image de %(name)s"
-msgstr "Bild von %(name)s"
-
-msgid "Tous les forums"
-msgstr "Alle Foren"
-
-msgid "Créer mon forum de discussion"
-msgstr "Mein Diskussionsforum erstellen"
-
-# post index
-
-msgid "Créer son forum"
-msgstr "Forum erstellen"
-
-msgid "Créer son forum de discussion"
-msgstr "Diskussionsforum erstellen"
-
-msgid "Titre de votre astuce*"
-msgstr "Titel Ihres Tipps*"
-
-msgid "Votre astuce concerne quel jeu*"
-msgstr "Zu welchem Spiel gehört Ihr Tipp?*"
-
-msgid "Texte de votre astuce"
-msgstr "Text Ihres Tipps"
-
-msgid "Image de l'astuce*"
-msgstr "Bild zum Tipp*"
-
+#: post/templates/post/add_game.html:38 post/templates/post/index.html:46
+#: tout_le_code.txt:724 tout_le_code.txt:790
 msgid "Choisir une image"
 msgstr "Bild auswählen"
 
+#: post/templates/post/add_game.html:40 post/templates/post/add_game.html:41
+#: post/templates/post/index.html:48 tout_le_code.txt:726 tout_le_code.txt:727
+#: tout_le_code.txt:792
 msgid "Aucun fichier sélectionné"
 msgstr "Keine Datei ausgewählt"
 
+#: post/templates/post/add_game.html:45 post/templates/post/index.html:51
+#: tout_le_code.txt:731 tout_le_code.txt:795
+msgid "Aperçu de l’image"
+msgstr "Bildvorschau"
+
+#: post/templates/post/add_game.html:51 tout_le_code.txt:737
+msgid "Ajouter"
+msgstr "Hinzufügen"
+
+#: post/templates/post/add_game.html:54 tout_le_code.txt:740
+msgid "← Retour à la création d'astuce"
+msgstr "← Zurück zur Tipperstellung"
+
+# post index
+#: post/templates/post/index.html:4 tout_le_code.txt:748
+msgid "Créer son forum"
+msgstr "Forum erstellen"
+
+#: post/templates/post/index.html:15 tout_le_code.txt:759
+msgid "Créer son forum de discussion"
+msgstr "Diskussionsforum erstellen"
+
+#: post/templates/post/index.html:20 tout_le_code.txt:764
+msgid "Titre de votre astuce*"
+msgstr "Titel Ihres Tipps*"
+
+#: post/templates/post/index.html:25 tout_le_code.txt:769
+msgid "Votre astuce concerne quel jeu*"
+msgstr "Zu welchem Spiel gehört Ihr Tipp?*"
+
+#: post/templates/post/index.html:29 tout_le_code.txt:773
+msgid "Votre jeu n'est pas dans la liste ?"
+msgstr "Ist Ihr Spiel nicht in der Liste?"
+
+#: post/templates/post/index.html:36 tout_le_code.txt:780
+msgid "Texte de votre astuce"
+msgstr "Text Ihres Tipps"
+
+#: post/templates/post/index.html:41 tout_le_code.txt:785
+msgid "Image de l'astuce*"
+msgstr "Bild zum Tipp*"
+
+#: post/templates/post/index.html:57 tout_le_code.txt:801
 msgid "Publier"
 msgstr "Veröffentlichen"
 
+#: post/templates/post/index.html:60 tout_le_code.txt:804
 msgid "Les champs contenant un astérisque * sont obligatoires"
 msgstr "Felder mit einem Sternchen * sind Pflichtfelder"
 
-#page connexion
+# page connexion
+#: profil/templates/profil/connecter.html:4 tout_le_code.txt:2004
+msgid "Connexion "
+msgstr "Anmeldung "
 
-
+# page connexion
+#: profil/templates/profil/connecter.html:8 tout_le_code.txt:2008
 msgid "Connexion"
 msgstr "Anmeldung"
 
+#: profil/templates/profil/connecter.html:20
+#: profil/templates/profil/inscription.html:27 tout_le_code.txt:1903
+#: tout_le_code.txt:2020
 msgid "Pseudo (identifiant)"
 msgstr "Benutzername"
 
+#: profil/templates/profil/connecter.html:28
+#: profil/templates/profil/inscription.html:38 tout_le_code.txt:1914
+#: tout_le_code.txt:2028
 msgid "Mot de passe"
 msgstr "Passwort"
 
+#: profil/templates/profil/connecter.html:39 tout_le_code.txt:2039
 msgid "Pas encore de compte ?"
 msgstr "Noch kein Konto?"
 
-#page inscription
-
-msgid "Inscription"
-msgstr "Registrierung"
-
-msgid "Créer un compte joueur"
-msgstr "Spielerkonto erstellen"
-
-msgid "50 caractères maximum. Lettres, chiffres et @/./+/-/_ uniquement."
-msgstr "Maximal 50 Zeichen. Nur Buchstaben, Ziffern und @/./+/-/_ erlaubt."
-
-msgid "Adresse e-mail"
-msgstr "E-Mail-Adresse"
-
-msgid "Au moins 8 caractères."
-msgstr "Mindestens 8 Zeichen."
-
-msgid "Ne doit pas être trop proche de vos informations personnelles."
-msgstr "Darf nicht zu ähnlich zu Ihren persönlichen Daten sein."
-
-msgid "Ne doit pas être un mot de passe courant ni uniquement composé de chiffres."
-msgstr "Darf kein häufig verwendetes Passwort und nicht rein numerisch sein."
-
-msgid "Confirmation du mot de passe"
-msgstr "Passwort bestätigen"
-
-msgid "Saisissez le même mot de passe que ci-dessus pour vérification."
-msgstr "Geben Sie zur Bestätigung dasselbe Passwort wie oben erneut ein."
-
-msgid "Déjà un compte ?"
-msgstr "Bereits ein Konto?"
-
-#page detail 
+# page detail 
+#: profil/templates/profil/detail.html:4 tout_le_code.txt:1941
 #, python-format
 msgid "Profil de %(nom)s"
 msgstr "Profil von %(nom)s"
 
+#: profil/templates/profil/detail.html:7 tout_le_code.txt:1944
+msgid "Non renseignée"
+msgstr "Nicht angegeben"
+
+#: profil/templates/profil/detail.html:8 tout_le_code.txt:1945
+msgid "Aucune biographie pour le moment."
+msgstr "Noch keine Biografie."
+
+#: profil/templates/profil/detail.html:16 tout_le_code.txt:1953
 #, python-format
 msgid "Avatar de %(nom)s"
 msgstr "Avatar von %(nom)s"
 
-msgid "Non renseignée"
-msgstr "Nicht angegeben"
-
-msgid "Aucune biographie pour le moment."
-msgstr "Noch keine Biografie."
-
+#: profil/templates/profil/detail.html:20 tout_le_code.txt:1957
 msgid "Aucun avatar défini."
 msgstr "Kein Avatar festgelegt."
 
+#: profil/templates/profil/detail.html:24 profil/templates/profil/edit.html:28
+#: tout_le_code.txt:1961 tout_le_code.txt:2071
 msgid "Plateforme préférée"
 msgstr "Bevorzugte Plattform"
 
+#: profil/templates/profil/detail.html:29 profil/templates/profil/edit.html:36
+#: tout_le_code.txt:1966 tout_le_code.txt:2079
 msgid "Langue parlée"
 msgstr "Gesprochene Sprache"
 
+#: profil/templates/profil/detail.html:34 profil/templates/profil/edit.html:44
+#: tout_le_code.txt:1971 tout_le_code.txt:2087
 msgid "Biographie"
 msgstr "Biografie"
 
+#: profil/templates/profil/detail.html:38 tout_le_code.txt:1975
 msgid "Date d'inscription"
 msgstr "Registrierungsdatum"
 
+#: profil/templates/profil/detail.html:42 tout_le_code.txt:1979
 msgid "Dernière connexion"
 msgstr "Letzte Anmeldung"
 
+#: profil/templates/profil/detail.html:46 tout_le_code.txt:1983
 msgid "Droits"
 msgstr "Berechtigungen"
 
+#: profil/templates/profil/detail.html:52 profil/templates/profil/edit.html:4
+#: profil/templates/profil/edit.html:8 tout_le_code.txt:1989
+#: tout_le_code.txt:2047 tout_le_code.txt:2051
 msgid "Modifier mon profil"
 msgstr "Mein Profil bearbeiten"
 
-#page edit 
-
-
+# page edit 
+#: profil/templates/profil/edit.html:20 tout_le_code.txt:2063
 msgid "Pseudo joueur"
 msgstr "Spielername"
 
+#: profil/templates/profil/edit.html:52 tout_le_code.txt:2095
 msgid "Avatar"
 msgstr "Avatar"
 
+#: profil/templates/profil/edit.html:55 tout_le_code.txt:2098
 msgid "Avatar actuel :"
 msgstr "Aktueller Avatar:"
 
+#: profil/templates/profil/edit.html:56 tout_le_code.txt:2099
 msgid "Avatar actuel"
 msgstr "Aktueller Avatar"
 
+#: profil/templates/profil/edit.html:65 tout_le_code.txt:2108
 msgid "Enregistrer"
 msgstr "Speichern"
 
+#: profil/templates/profil/edit.html:69 tout_le_code.txt:2112
 msgid "Retour au profil"
 msgstr "Zurück zum Profil"
 
+# page inscription
+#: profil/templates/profil/inscription.html:4 tout_le_code.txt:1880
+msgid "Inscription"
+msgstr "Registrierung"
+
+#: profil/templates/profil/inscription.html:8 tout_le_code.txt:1884
+msgid "Créer un compte joueur"
+msgstr "Spielerkonto erstellen"
+
+#: profil/templates/profil/inscription.html:29 tout_le_code.txt:1905
+msgid "50 caractères maximum. Lettres, chiffres et @/./+/-/_ uniquement."
+msgstr "Maximal 50 Zeichen. Nur Buchstaben, Ziffern und @/./+/-/_ erlaubt."
+
+#: profil/templates/profil/inscription.html:33 tout_le_code.txt:1909
+msgid "Adresse e-mail"
+msgstr "E-Mail-Adresse"
+
+#: profil/templates/profil/inscription.html:41 tout_le_code.txt:1917
+msgid "Au moins 8 caractères."
+msgstr "Mindestens 8 Zeichen."
+
+#: profil/templates/profil/inscription.html:42 tout_le_code.txt:1918
+msgid "Ne doit pas être trop proche de vos informations personnelles."
+msgstr "Darf nicht zu ähnlich zu Ihren persönlichen Daten sein."
+
+#: profil/templates/profil/inscription.html:43 tout_le_code.txt:1919
+msgid ""
+"Ne doit pas être un mot de passe courant ni uniquement composé de chiffres."
+msgstr "Darf kein häufig verwendetes Passwort und nicht rein numerisch sein."
+
+#: profil/templates/profil/inscription.html:48 tout_le_code.txt:1924
+msgid "Confirmation du mot de passe"
+msgstr "Passwort bestätigen"
+
+#: profil/templates/profil/inscription.html:50 tout_le_code.txt:1926
+msgid "Saisissez le même mot de passe que ci-dessus pour vérification."
+msgstr "Geben Sie zur Bestätigung dasselbe Passwort wie oben erneut ein."
+
+#: profil/templates/profil/inscription.html:57 tout_le_code.txt:1933
+msgid "Déjà un compte ?"
+msgstr "Bereits ein Konto?"
+
 # Page baseLayout
+#: tips/templates/tips/baseLayout.html:85 tout_le_code.txt:1716
 msgid "Flèche de retour"
 msgstr "Zurück-Pfeil"
 
-
 # Page détail d'une astuce
-
+#: tips/templates/tips/detail_tip.html:4 tout_le_code.txt:1475
+#: tout_le_code.txt:1533
 msgid "Retrouvez ici toutes les astuces"
 msgstr "Hier finden Sie alle Tipps"
 
+#: tips/templates/tips/detail_tip.html:14 tips/templates/tips/index.html:45
+#: tout_le_code.txt:1543
 msgid "Date de publication :"
 msgstr "Veröffentlichungsdatum:"
 
-msgid "Nombre de likes :"
-msgstr "Anzahl der Likes:"
+#: tips/templates/tips/detail_tip.html:16
+#: tips/templates/tips/detail_tip.html:70
+#: tips/templates/tips/detail_tip.html:80 tips/templates/tips/index.html:45
+#: tout_le_code.txt:1545
+msgid "Par"
+msgstr "Von"
 
+#: tips/templates/tips/detail_tip.html:20 tips/templates/tips/index.html:47
+#: tout_le_code.txt:1549
 msgid "Jeu concerné :"
 msgstr "Zugehöriges Spiel:"
 
-msgid "Image du jeu"
-msgstr "Spielbild"
+#: tips/templates/tips/detail_tip.html:25
+#: tips/templates/tips/detail_tip.html:71 tips/templates/tips/index.html:46
+#: tout_le_code.txt:1554
+msgid "Nombre de likes :"
+msgstr "Anzahl der Likes:"
 
+#: tips/templates/tips/detail_tip.html:32 tout_le_code.txt:1561
+msgid "Liké"
+msgstr "Gefällt mir"
+
+#: tips/templates/tips/detail_tip.html:34 tout_le_code.txt:1563
+msgid "Liker"
+msgstr "Gefällt mir"
+
+#: tips/templates/tips/detail_tip.html:46 tout_le_code.txt:1575
+msgid "Image de l’astuce"
+msgstr "Bild zum Tipp"
+
+#: tips/templates/tips/detail_tip.html:61
+msgid "Ajouter un commentaire"
+msgstr "Kommentar hinzufügen"
+
+#: tips/templates/tips/detail_tip.html:70
+msgid "Publié le :"
+msgstr "Veröffentlicht am:"
+
+#: tips/templates/tips/detail_tip.html:73
+msgid "Ajouter une réponse"
+msgstr "Antwort hinzufügen"
+
+#: tips/templates/tips/detail_tip.html:80
+msgid "Publié le"
+msgstr "Veröffentlicht am"
+
+# Page liste des astuces
+#: tips/templates/tips/index.html:2
+msgid "Tous nos tips"
+msgstr "Alle unsere Tipps"
+
+#: tips/templates/tips/index.html:7
+msgid "Trier par :"
+msgstr "Sortieren nach:"
+
+#: tips/templates/tips/index.html:10
+msgid "Likes décroissants"
+msgstr "Meiste Likes"
+
+#: tips/templates/tips/index.html:13
+msgid "Likes croissants"
+msgstr "Wenigste Likes"
+
+#: tips/templates/tips/index.html:16
+msgid "Plus récents"
+msgstr "Neueste"
+
+#: tips/templates/tips/index.html:19
+msgid "Plus anciens"
+msgstr "Älteste"
+
+#: tips/templates/tips/index.html:23
+msgid "Jeu :"
+msgstr "Spiel:"
+
+#: tips/templates/tips/index.html:25
+msgid "Tous les jeux"
+msgstr "Alle Spiele"
+
+#: tips/templates/tips/index.html:52
 msgid "Aucune image disponible."
 msgstr "Kein Bild verfügbar."
 
-# Page liste des astuces
-
-msgid "Tous nos tips"
-msgstr "Alle unsere Tipps"
+#: tout_le_code.txt:93 tout_le_code.txt:1708 tout_le_code.txt:2152
+msgid "Valider"
+msgstr "Übernehmen"
