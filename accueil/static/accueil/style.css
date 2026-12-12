@@ -753,3 +753,31 @@ nav{
     background-color: var(--background5);
     text-decoration: underline;
 }
+
+#div_jeu .lien_jeu {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    display: block;
+}
+
+#div_jeu .img_like {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+#div_jeu .lien_jeu:hover .img_like {
+    transform: scale(1.05);
+}
+
+.tip_text,
+.commentary_text,
+.answer_text {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
