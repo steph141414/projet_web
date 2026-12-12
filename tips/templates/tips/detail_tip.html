@@ -1,4 +1,3 @@
-
 {% extends "tips/baseLayout.html" %}
 {% load static i18n %}
 
@@ -10,57 +9,51 @@
 
         <p class="tip_text">{{ tip.tip_text }}</p>
 
-        <div class="tip_box">
-            <div class="infos">
+        <div class="tip_infos_detail">
+            <p class="tip_meta_item">
+                <span class="italic">{% trans "Date de publication :" %}</span>
+                <span class="cadre">{{ tip.publication_date }}</span>
+                {% trans "Par" %} <span class="cadre">{{ tip.profile }}</span>
+            </p>
 
-                <p class="tip_date">
-                    <span class="italic">
-                        {% trans "Date de publication :" %}
-                    </span>
-                    <span class="cadre">{{ tip.publication_date }}</span>
-                     Par <span class="cadre">{{ tip.profile }}</span>
-                </p>
+            <p class="tip_meta_item">
+                {% trans "Jeu concerné :" %}
+                <span class="cadre">{{ tip.tip_game }}</span>
+            </p>
 
-                <div class="nb_votes">
-                    <span class="italic">
-                        {% trans "Nombre de likes :" %}
-                    </span>
-                    <span class="cadre">{{ tip.nb_votes }}</span>
+            <div class="tip_meta_item">
+                <span class="italic">{% trans "Nombre de likes :" %}</span>
+                <span class="cadre">{{ tip.nb_votes }}</span>
 
-                    <form method="post" action="{% url 'like_tip' tip.id %}" style="display:inline; margin-left: 15px;">
-                        {% csrf_token %}
-                        <button type="submit" class="btn-like">
-                            {% if tip.id in request.session.liked_tips %}
-                                ❤️ {% trans "Liké" %}
-                            {% else %}
-                                🤍 {% trans "Liker" %}
-                            {% endif %}
-                        </button>
-                    </form>
-                </div>
-
-                <p class="tip_date">
-                    {% trans "Jeu concerné :" %}
-                    <span class="cadre">{{ tip.tip_game }}</span>
-                </p>
-
+                <form method="post" action="{% url 'like_tip' tip.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-like {% if tip.id in request.session.liked_tips %}liked{% endif %}">
+                        {% if tip.id in request.session.liked_tips %}
+                            ❤️ {% trans "Liké" %}
+                        {% else %}
+                            🤍 {% trans "Liker" %}
+                        {% endif %}
+                    </button>
+                </form>
             </div>
+        </div>
 
-            <div class="tip_images">
-                {% if tip.images.all %}
-                    {% for img_obj in tip.images.all %}
+        <div class="tip_images_galerie">
+            {% if tip.images.all %}
+                {% for img_obj in tip.images.all %}
+                    <a href="{{ img_obj.image.url }}" target="_blank">
                         <img src="{{ img_obj.image.url }}"
                              alt="{% trans 'Image de l’astuce' %}"
-                             class="img_game"/>
-                    {% endfor %}
-                {% elif tip.img_tip %}
+                             class="img_galerie"/>
+                    </a>
+                {% endfor %}
+            {% elif tip.img_tip %}
+                <a href="{{ tip.img_tip.url }}" target="_blank">
                     <img src="{{ tip.img_tip.url }}"
                          alt="{% trans 'Image du jeu' %}"
-                         class="img_game"/>
-                {% else %}
-                    <p>{% trans "Aucune image disponible." %}</p>
-                {% endif %}
-            </div>
+                         class="img_galerie"/>
+                </a>
+            {% endif %}
         </div>
     </div>
 
