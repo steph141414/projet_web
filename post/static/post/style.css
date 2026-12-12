@@ -81,4 +81,40 @@ h2 {
     opacity: 50%;
 }
 
+.btn-fichier {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: 2px solid black;
+    border-radius: 8px;
+    background-color: var(--background6);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 1px 1px 1px black;
+    transition: background-color 0.2s ease;
+}
+
+.btn-fichier:hover {
+    background-color: var(--background5);
+}
+
+#preview-container {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.image-preview-item {
+    max-width: 220px;
+    max-height: 180px;
+    object-fit: contain;
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: var(--background6);
+}
+
 

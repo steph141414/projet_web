@@ -21,12 +21,23 @@
                      Par <span class="cadre">{{ tip.profile }}</span>
                 </p>
 
-                <p class="nb_votes">
+                <div class="nb_votes">
                     <span class="italic">
                         {% trans "Nombre de likes :" %}
                     </span>
                     <span class="cadre">{{ tip.nb_votes }}</span>
-                </p>
+
+                    <form method="post" action="{% url 'like_tip' tip.id %}" style="display:inline; margin-left: 15px;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-like">
+                            {% if tip.id in request.session.liked_tips %}
+                                ❤️ {% trans "Liké" %}
+                            {% else %}
+                                🤍 {% trans "Liker" %}
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
 
                 <p class="tip_date">
                     {% trans "Jeu concerné :" %}
@@ -35,13 +46,21 @@
 
             </div>
 
-            {% if tip.img_tip %}
-                <img src="{{ tip.img_tip.url }}"
-                     alt="{% trans 'Image du jeu' %}"
-                     class="img_game"/>
-            {% else %}
-                <p>{% trans "Aucune image disponible." %}</p>
-            {% endif %}
+            <div class="tip_images">
+                {% if tip.images.all %}
+                    {% for img_obj in tip.images.all %}
+                        <img src="{{ img_obj.image.url }}"
+                             alt="{% trans 'Image de l’astuce' %}"
+                             class="img_game"/>
+                    {% endfor %}
+                {% elif tip.img_tip %}
+                    <img src="{{ tip.img_tip.url }}"
+                         alt="{% trans 'Image du jeu' %}"
+                         class="img_game"/>
+                {% else %}
+                    <p>{% trans "Aucune image disponible." %}</p>
+                {% endif %}
+            </div>
         </div>
     </div>
 

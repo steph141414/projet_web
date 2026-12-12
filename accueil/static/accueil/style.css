@@ -198,7 +198,7 @@ footer{
 
 .text_parent {
     display: -webkit-box;
-/*    -webkit-line-clamp: 5;*/
+    -webkit-line-clamp: 5;
     -webkit-box-orient: vertical;
     overflow: hidden;
     margin: 0;
@@ -293,6 +293,20 @@ header{
 
 .infos{
     width:80%;
+}
+
+.tip_images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.tip_images .img_game {
+    max-width: 220px;
+    max-height: 220px;
 }
 
 footer {
@@ -544,4 +558,32 @@ nav{
     color:var(--text);
     background-color: var(--background6);
     font-size: 25px;
+}
+
+.btn-like {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+    margin-left: 15px;
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: var(--background3);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 1px 1px 1px black;
+    box-shadow: 3px 3px 0px black;
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.15s ease;
+}
+
+.btn-like:hover {
+    background-color: var(--background5);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px black;
+}
+
+.btn-like:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px black;
 }

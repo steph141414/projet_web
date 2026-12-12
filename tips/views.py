@@ -66,3 +66,17 @@ def add_commentary(request,id):
 
 
     return render(request, 'tips/add_comment.html', {'tip' :tip3, 'commentary_form': commentary_form})
+
+def like_tip(request, id):
+    tip_obj = get_object_or_404(tip, id=id)
+    if request.method == 'POST':
+        liked_tips = request.session.get('liked_tips', [])
+        if id in liked_tips:
+            tip_obj.nb_votes = max(0, tip_obj.nb_votes - 1)
+            liked_tips.remove(id)
+        else:
+            tip_obj.nb_votes += 1
+            liked_tips.append(id)
+        tip_obj.save()
+        request.session['liked_tips'] = liked_tips
+    return redirect('detail_tip', id=id)

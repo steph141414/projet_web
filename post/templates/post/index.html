@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="{% static 'post/style.css' %}">
 {% endblock %}
 
+{% block extra_js %}
+    <script src="{% static 'post/script.js' %}"></script>
+{% endblock %}
+
 {% block content %}
     <h2>{% trans "Créer son forum de discussion" %}</h2>
 
@@ -21,6 +25,12 @@
             <label for="{{ contact_form.tip_game.id_for_label }}">{% trans "Votre astuce concerne quel jeu*" %}</label>
             {{ contact_form.tip_game }}
             {{ contact_form.tip_game.errors }}
+            <p style="margin-top: 8px; font-size: 16px;">
+                {% trans "Votre jeu n'est pas dans la liste ?" %}
+                <a href="{% url 'add_game' %}" class="btn-fichier" style="font-size: 14px; padding: 6px 12px;">
+                    + {% trans "Ajouter un jeu" %}
+                </a>
+            </p>
         </div>
         <div class="formulaire_post">
             <label for="{{ contact_form.tip_text.id_for_label }}" class="visually-hidden">{% trans "Texte de votre astuce" %}</label>
@@ -30,29 +40,19 @@
         <div class="formulaire_post" id="form_image">
             <p>{% trans "Image de l'astuce*" %}</p>
             <div style="display: none;">
-                {{ contact_form.img_tip }}
+                {{ contact_form.images }}
             </div>
-            <label for="{{ contact_form.img_tip.id_for_label }}" class="btn-fichier">
+            <label for="{{ contact_form.images.id_for_label }}" class="btn-fichier">
                 {% trans "Choisir une image" %}
             </label>
-            <span id="nom-fichier">{% trans "Aucun fichier sélectionné" %}</span>
+            <span id="nom-fichier" data-default-text="{% trans 'Aucun fichier sélectionné' %}">{% trans "Aucun fichier sélectionné" %}</span>
 
-            {{ contact_form.img_tip.errors }}
+            <div id="preview-container">
+                <img id="image-preview" src="#" alt="{% trans 'Aperçu de l’image' %}" style="display: none;">
+            </div>
+
+            {{ contact_form.images.errors }}
         </div>
-
-        <script>
-            const inputFichier = document.getElementById('{{ contact_form.img_tip.id_for_label }}');
-            const texteFichier = document.getElementById('nom-fichier');
-            const texteAucunFichier = "{% trans 'Aucun fichier sélectionné' %}";
-
-            inputFichier.addEventListener('change', function() {
-                if (this.files && this.files.length > 0) {
-                    texteFichier.textContent = this.files[0].name;
-                } else {
-                    texteFichier.textContent = texteAucunFichier;
-                }
-            });
-        </script>
 
         <button type="submit" id="publier">{% trans "Publier" %}</button>
 
