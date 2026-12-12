@@ -4,66 +4,123 @@
 {% block title %}{% trans "Retrouvez ici toutes les astuces" %}{% endblock %}
 
 {% block content %}
+
     <h2 class="centre">{% trans "Tous nos tips" %}</h2>
+
     <div class="pere_trier">
         <form method="GET" action="{% url 'tips' %}" class="trier">
-            <input type="hidden" name="recherche" value="{{ recherche }}">
 
-            <label for="tri">{% trans "Trier par :" %}</label>
-            <select name="tri" id="tri" onchange="this.form.submit()" class="select_tri">
-                <option value="likes_desc" {% if tri == 'likes_desc' %}selected{% endif %}>
-                    {% trans "Likes décroissants" %}
-                </option>
-                <option value="likes_asc" {% if tri == 'likes_asc' %}selected{% endif %}>
-                    {% trans "Likes croissants" %}
-                </option>
-                <option value="date_desc" {% if tri == 'date_desc' %}selected{% endif %}>
-                    {% trans "Plus récents" %}
-                </option>
-                <option value="date_asc" {% if tri == 'date_asc' %}selected{% endif %}>
-                    {% trans "Plus anciens" %}
-                </option>
-            </select>
+            <input type="text" id="recherche2" name="recherche"
+                placeholder="{% trans 'Rechercher un forum' %}"
+                aria-label="{% trans 'Rechercher un forum' %}" />
 
-            <label for="jeu" style="margin-left: 20px;">{% trans "Jeu :" %}</label>
-            <select name="jeu" id="jeu" onchange="this.form.submit()" class="select_tri">
-                <option value="">{% trans "Tous les jeux" %}</option>
-                {% for jeu in jeux %}
-                    <option value="{{ jeu.id }}" {% if jeu_selectionne == jeu.id|stringformat:"s" %}selected{% endif %}>
-                        {{ jeu.game_name }}
+            <div class="recherche2">
+                <label for="tri">{% trans "Trier par :" %}</label>
+
+                <select name="tri" id="tri" onchange="this.form.submit()" class="select_tri">
+
+                    <option value="likes_desc" {% if tri == 'likes_desc' %}selected{% endif %}>
+                        {% trans "Likes décroissants" %}
                     </option>
-                {% endfor %}
-            </select>
+
+                    <option value="likes_asc" {% if tri == 'likes_asc' %}selected{% endif %}>
+                        {% trans "Likes croissants" %}
+                    </option>
+
+                    <option value="date_desc" {% if tri == 'date_desc' %}selected{% endif %}>
+                        {% trans "Plus récents" %}
+                    </option>
+
+                    <option value="date_asc" {% if tri == 'date_asc' %}selected{% endif %}>
+                        {% trans "Plus anciens" %}
+                    </option>
+
+                </select>
+
+                <label for="jeu" style="margin-left: 20px;">
+                    {% trans "Jeu :" %}
+                </label>
+
+                <select name="jeu" id="jeu" class="select_tri">
+
+                    <option value="">
+                        {% trans "Tous les jeux" %}
+                    </option>
+
+                    {% for jeu in jeux %}
+                        <option value="{{ jeu.id }}"
+                            {% if jeu_selectionne == jeu.id|stringformat:"s" %}selected{% endif %}>
+                            {{ jeu.game_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <div class="pere_submit">
+                    <button type="submit" class="submit_recherche">
+                        {% trans "Rechercher" %}
+                    </button>
+                </div>
+            </div>
         </form>
     </div>
+
     {% for tip in tips %}
+
         <a href="{% url 'detail_tip' tip.id %}" class="tip_link">
+
             <div class="tip">
+
                 <h2 class="centre2">{{ tip.tip_title }}</h2>
+
                 <div class="tip_text">
                     <p class="text_parent">
                         {{ tip.tip_text }}
                     </p>
                 </div>
+
                 <div class="tip_box">
+
                     <div class="infos">
-                        <p class="tip_date"><span class="italic">{% trans "Date de publication :" %} </span> <span class="cadre">{{ tip.publication_date }}</span> {% trans "Par" %} <span class="cadre">{{ tip.profile }}</span></p>
-                        <p class="nb_votes"><span class="italic">{% trans "Nombre de likes :" %} </span> <span class="cadre">{{ tip.nb_votes }}</span></p>
+
+                        <p class="tip_date">
+                            <span class="italic">
+                                {% trans "Date de publication :" %}
+                            </span>
+                            <span class="cadre">{{ tip.publication_date }}</span>
+                            {% trans "Par" %}
+                            <span class="cadre">{{ tip.profile }}</span>
+                        </p>
+
+                        <p class="nb_votes">
+                            <span class="italic">
+                                {% trans "Nombre de likes :" %}
+                            </span>
+                            <span class="cadre">{{ tip.nb_votes }}</span>
+                        </p>
+
                         <p class="tip_date">
                             {% trans "Jeu concerné :" %}
-                            <a href="{% url 'tips' %}?jeu={{ tip.tip_game.id }}" class="cadre lien_profil">
+                            <a href="{% url 'tips' %}?jeu={{ tip.tip_game.id }}"
+                                class="cadre lien_profil">
                                 {{ tip.tip_game }}
                             </a>
                         </p>
 
                     </div>
+
                     {% if tip.img_tip %}
-                        <img src="{{ tip.img_tip.url }}" alt="{% trans 'Image du jeu' %}" class="img_game"/>
+                        <img src="{{ tip.img_tip.url }}"
+                            alt="{% trans 'Image du jeu' %}"
+                            class="img_game"/>
                     {% else %}
                         <p>{% trans "Aucune image disponible." %}</p>
                     {% endif %}
+
                 </div>
+
             </div>
+
         </a>
+
     {% endfor %}
+
 {% endblock %}

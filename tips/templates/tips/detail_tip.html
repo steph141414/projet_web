@@ -102,7 +102,7 @@
                         {% if user.is_authenticated %}
                             {% if user.profile.droit == 'Admin' or user.profile.droit == 'Modo' %}
                                 <form method="post" action="{% url 'delete_commentary' commentary.id %}" style="display:inline;"
-                                      onsubmit="return confirm('{% trans "Supprimer ce commentaire ?" %}');">
+                                      onsubmit="return confirm('{% trans "Supprimer ce commentaire ?" %}')">
                                     {% csrf_token %}
                                     <button type="submit" class="btn-like" style="background-color: crimson; margin-left: 0;">
                                         🗑️

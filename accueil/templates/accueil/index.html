@@ -10,7 +10,15 @@
         <input type="text" id="recherche" name="recherche"
            placeholder="{% trans 'Rechercher un forum' %}"
            aria-label="{% trans 'Rechercher un forum' %}" />
-        <button type="submit" id="submit_recherche">{% trans "Rechercher" %}</button>
+        <select name="jeu" class="jeux_accueil" class="select_tri">
+            <option value="">{% trans "Tous les jeux" %}</option>
+            {% for jeu in jeux %}
+                <option value="{{ jeu.id }}" {% if jeu_selectionne == jeu.id|stringformat:"s" %}selected{% endif %}>
+                    {{ jeu.game_name }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="submit_recherche">{% trans "Rechercher" %}</button>
     </form>
     <div id="gauche">
         <h2 class="bold">{% trans "Forum les plus récents" %}</h2>
