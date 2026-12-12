@@ -49,7 +49,13 @@
                     <div class="infos">
                         <p class="tip_date"><span class="italic">{% trans "Date de publication :" %} </span> <span class="cadre">{{ tip.publication_date }}</span> {% trans "Par" %} <span class="cadre">{{ tip.profile }}</span></p>
                         <p class="nb_votes"><span class="italic">{% trans "Nombre de likes :" %} </span> <span class="cadre">{{ tip.nb_votes }}</span></p>
-                        <p class="tip_date">{% trans "Jeu concerné :" %} <span class="cadre">{{ tip.tip_game }}</span></p>
+                        <p class="tip_date">
+                            {% trans "Jeu concerné :" %}
+                            <a href="{% url 'tips' %}?jeu={{ tip.tip_game.id }}" class="cadre lien_profil">
+                                {{ tip.tip_game }}
+                            </a>
+                        </p>
+
                     </div>
                     {% if tip.img_tip %}
                         <img src="{{ tip.img_tip.url }}" alt="{% trans 'Image du jeu' %}" class="img_game"/>

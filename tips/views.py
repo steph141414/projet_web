@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from post.models import Commentary, Answer, tip, Game
 from post.forms import AnswerForm, CommentaryForm
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 
 # Create your views here.
 def index(request):
@@ -92,3 +94,45 @@ def like_tip(request, id):
         tip_obj.save()
         request.session['liked_tips'] = liked_tips
     return redirect('detail_tip', id=id)
+
+@login_required
+def delete_tip(request, id):
+    tip_obj = get_object_or_404(tip, id=id)
+    droit_utilisateur = getattr(getattr(request.user, 'profile', None), 'droit', None)
+
+    if droit_utilisateur not in ['Admin', 'Modo']:
+        raise PermissionDenied
+
+    if request.method == 'POST':
+        tip_obj.delete()
+        return redirect('tips')
+
+    return redirect('detail_tip', id=id)
+
+@login_required
+def delete_commentary(request, id):
+    commentary_obj = get_object_or_404(Commentary, id=id)
+    tip_id = commentary_obj.tip.id
+    droit_utilisateur = getattr(getattr(request.user, 'profile', None), 'droit', None)
+
+    if droit_utilisateur not in ['Admin', 'Modo']:
+        raise PermissionDenied
+
+    if request.method == 'POST':
+        commentary_obj.delete()
+
+    return redirect('detail_tip', id=tip_id)
+
+@login_required
+def delete_answer(request, id):
+    answer_obj = get_object_or_404(Answer, id=id)
+    tip_id = answer_obj.commentary.tip.id
+    droit_utilisateur = getattr(getattr(request.user, 'profile', None), 'droit', None)
+
+    if droit_utilisateur not in ['Admin', 'Modo']:
+        raise PermissionDenied
+
+    if request.method == 'POST':
+        answer_obj.delete()
+
+    return redirect('detail_tip', id=tip_id)

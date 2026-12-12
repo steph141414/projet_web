@@ -13,12 +13,17 @@
             <p class="tip_meta_item">
                 <span class="italic">{% trans "Date de publication :" %}</span>
                 <span class="cadre">{{ tip.publication_date }}</span>
-                {% trans "Par" %} <span class="cadre">{{ tip.profile }}</span>
+                {% trans "Par" %}
+                <a href="{% url 'profil:detail' tip.profile.user.username %}" class="cadre lien_profil">
+                    {{ tip.profile }}
+                </a>
             </p>
 
             <p class="tip_meta_item">
                 {% trans "Jeu concerné :" %}
-                <span class="cadre">{{ tip.tip_game }}</span>
+                <a href="{% url 'tips' %}?jeu={{ tip.tip_game.id }}" class="cadre lien_profil">
+                    {{ tip.tip_game }}
+                </a>
             </p>
 
             <div class="tip_meta_item">
@@ -36,6 +41,17 @@
                     </button>
                 </form>
             </div>
+            {% if user.is_authenticated %}
+                {% if user.profile.droit == 'Admin' or user.profile.droit == 'Modo' %}
+                    <form method="post" action="{% url 'delete_tip' tip.id %}" style="display:inline;"
+                        onsubmit="return confirm('{% trans "Supprimer ce post ?" %}');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-like" style="background-color: crimson;">
+                            🗑️ {% trans "Supprimer le post" %}
+                        </button>
+                    </form>
+                {% endif %}
+            {% endif %}
         </div>
 
         <div class="tip_images_galerie">
@@ -67,17 +83,58 @@
                 <p class="commentary_text">{{ commentary.commentary_text }}</p>
                 <div class="bottom_commentary">
                     <div class="infos2">
-                        <p class="commentary_date">{% trans "Publié le :" %} <span class="cadre">{{ commentary.publication_date }}</span> {% trans "Par" %} <span class="cadre">{{ commentary.profile }}</span></p>
+                        <p class="commentary_date">
+                            {% trans "Publié le :" %} <span class="cadre">{{ commentary.publication_date }}</span>
+                            {% trans "Par" %}
+                            <a href="{% url 'profil:detail' commentary.profile.user.username %}" class="cadre lien_profil">
+                                {{ commentary.profile }}
+                            </a>
+                        </p>
                         <p class="nb_votes2">{% trans "Nombre de likes :" %} <span class="cadre">{{ commentary.nb_likes }}</span></p>
                     </div>
-                    <a href="{% url 'add_answer' commentary.id %}">{% trans "Ajouter une réponse" %}</a>
+
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <a href="{% url 'add_answer' commentary.id %}">{% trans "Ajouter une réponse" %}</a>
+
+                        {% if user.is_authenticated %}
+                            {% if user.profile.droit == 'Admin' or user.profile.droit == 'Modo' %}
+                                <form method="post" action="{% url 'delete_commentary' commentary.id %}" style="display:inline;"
+                                      onsubmit="return confirm('{% trans "Supprimer ce commentaire ?" %}');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-like" style="background-color: crimson; margin-left: 0;">
+                                        🗑️
+                                    </button>
+                                </form>
+                            {% endif %}
+                        {% endif %}
+                    </div>
                 </div>
             </div>
             <div class="answers">
                 {% for answer in commentary.answers.all %}
                     <div class="answer">
                         <p class="answer_text">{{ answer.answer_text }}</p>
-                        <p class="answer_date">{% trans "Publié le" %} <span class="cadre">{{ answer.publication_date }}</span> {% trans "Par" %} <span class="cadre">{{ answer.profile }}</span></p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-right: 20px;">
+                            <p class="answer_date">
+                                {% trans "Publié le" %} <span class="cadre">{{ answer.publication_date }}</span>
+                                {% trans "Par" %}
+                                <a href="{% url 'profil:detail' answer.profile.user.username %}" class="cadre lien_profil">
+                                    {{ answer.profile }}
+                                </a>
+                            </p>
+
+                            {% if user.is_authenticated %}
+                                {% if user.profile.droit == 'Admin' or user.profile.droit == 'Modo' %}
+                                    <form method="post" action="{% url 'delete_answer' answer.id %}" style="display:inline;"
+                                          onsubmit="return confirm('{% trans "Supprimer cette réponse ?" %}');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-like" style="background-color: crimson; margin-left: 0; padding: 6px 12px;">
+                                            🗑️
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            {% endif %}
+                        </div>
                     </div>
                 {% endfor %}
             </div>
