@@ -533,6 +533,7 @@ nav{
     background-color: var(--background3);
     width:70%;
     margin:auto;
+    border: 1px solid black;
 }
 
 .add_comment{
@@ -545,3 +546,14 @@ nav{
     background-color: var(--background6);
     font-size: 25px;
 }
+
+
+.likes_container{
+    display:flex;
+    flex-direction: row;
+}
+
+
+
+
+

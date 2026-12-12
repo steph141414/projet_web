@@ -27,6 +27,13 @@ class tip(models.Model) :
         related_name='tips',
     )
 
+    liked_by = models.ManyToManyField(
+        Profile,
+        related_name='liked_tips',
+        blank=True
+    )
+
+
     def __str__(self):
         return self.tip_title
 
@@ -46,6 +53,13 @@ class Commentary(models.Model):
     commentary_text=models.TextField(max_length=500)
     publication_date=models.DateTimeField(auto_now_add=True)
     nb_likes=models.IntegerField(default=0)
+
+    liked_by = models.ManyToManyField(
+            Profile,
+            related_name='liked_commentaries',
+            blank=True
+        )
+    
 
     def __str__(self):
         return f"Commentaire sur {self.tip.tip_title}"

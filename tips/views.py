@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from post.models import Commentary, Answer, tip
 from post.forms import AnswerForm, CommentaryForm
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def index(request):
@@ -23,7 +24,17 @@ def index(request):
 
 def detail_tip(request, id):
     tip2=get_object_or_404(tip, id=id)
-    return render(request, 'tips/detail_tip.html', { 'tip' : tip2 })
+
+    if request.user.is_authenticated:
+        profile = request.user.profile
+        already_liked = tip2.liked_by.filter(id=profile.id).exists()
+
+    else :
+        already_liked = False
+
+    return render(request, 'tips/detail_tip.html', { 'tip' : tip2 , 'already_liked': already_liked })
+
+
 
 
 def add_answer(request,id):
@@ -66,3 +77,18 @@ def add_commentary(request,id):
 
 
     return render(request, 'tips/add_comment.html', {'tip' :tip3, 'commentary_form': commentary_form})
+
+
+@login_required
+def like_tip(request,id):
+    tip_obj=get_object_or_404(tip, id=id)
+
+    profile=request.user.profile
+
+    if tip_obj.liked_by.filter(id=profile.id).exists():
+        tip_obj.liked_by.remove(profile)
+
+    else :
+        tip_obj.liked_by.add(profile)
+
+    return redirect('detail_tip', id=tip_obj.id)

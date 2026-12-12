@@ -20,12 +20,26 @@
                     <span class="cadre">{{ tip.publication_date }}</span>
                      Par <span class="cadre">{{ tip.profile }}</span>
                 </p>
-
+                
                 <p class="nb_votes">
                     <span class="italic">
                         {% trans "Nombre de likes :" %}
                     </span>
-                    <span class="cadre">{{ tip.nb_votes }}</span>
+                    <div class="likes_container">
+                        <span class="cadre">{{ tip.liked_by.count }}</span>
+
+                        {% if user.is_authenticated %}
+                            <form method="POST" action="{% url 'like_tip' tip.id %}">
+                                {% csrf_token %}
+
+                                {% if already_liked %}
+                                    <button type="submit">Ne plus liker</button>
+                                {% else %}
+                                    <button type="submit">Liker</button>
+                                {% endif %}
+                            </form>
+                        {% endif %}
+                    </div>
                 </p>
 
                 <p class="tip_date">
@@ -44,6 +58,10 @@
             {% endif %}
         </div>
     </div>
+
+    <button>
+
+    </button>
 
     <div class="pere_add_comment">
         <a href="{% url 'add_commentary' tip.id %}" class="add_comment">Ajouter un commentaire</a>
