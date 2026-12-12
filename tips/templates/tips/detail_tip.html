@@ -18,6 +18,7 @@
                         {% trans "Date de publication :" %}
                     </span>
                     <span class="cadre">{{ tip.publication_date }}</span>
+                     Par <span class="cadre">{{ tip.profile }}</span>
                 </p>
 
                 <p class="nb_votes">
@@ -43,20 +44,28 @@
             {% endif %}
         </div>
     </div>
+
+    <div class="pere_add_comment">
+        <a href="{% url 'add_commentary' tip.id %}" class="add_comment">Ajouter un commentaire</a>
+    </div>
+
     <div class="Commentaries">
         {% for commentary in tip.commentaries.all %}
             <div class="commentary">
                 <p class="commentary_text">{{ commentary.commentary_text }}</p>
-                <div class="infos2">
-                    <p class="commentary_date">Publié le : <span class="cadre">{{ commentary.publication_date }}</span></p>
-                    <p class="nb_votes2">Nombre de likes : <span class="likes">{{ commentary.nb_likes }}</span></p>
+                <div class="bottom_commentary">
+                    <div class="infos2">
+                        <p class="commentary_date">Publié le : <span class="cadre">{{ commentary.publication_date }}</span> Par <span class="cadre">{{ commentary.profile }}</span></p>
+                        <p class="nb_votes2">Nombre de likes : <span class="cadre">{{ commentary.nb_likes }}</span></p>
+                    </div>
+                    <a href="{% url 'add_answer' commentary.id %}"> Ajouter une réponse</a>
                 </div>
             </div>
             <div class="answers">
                 {% for answer in commentary.answers.all %}
                     <div class="answer">
                         <p class="answer_text">{{ answer.answer_text }}</p>
-                        <p class="answer_date">Publié le <span class="cadre">{{ answer.publication_date }}</span></p>
+                        <p class="answer_date">Publié le <span class="cadre">{{ answer.publication_date }}</span> Par <span class="cadre">{{ answer.profile }}</span></p>
                     </div>
                 {% endfor %}
             </div>
