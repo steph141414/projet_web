@@ -36,6 +36,17 @@ class tip(models.Model) :
 
     def __str__(self):
         return self.tip_title
+    
+class TipImage(models.Model):
+    tip = models.ForeignKey(
+        tip,
+        on_delete=models.CASCADE,
+        related_name='images'
+    )
+    image = models.ImageField(upload_to='media/')
+
+    def __str__(self):
+        return f"Image pour {self.tip.tip_title}"
 
 class Commentary(models.Model):
     profile=models.ForeignKey(
