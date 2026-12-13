@@ -73,16 +73,20 @@
             </div>
         {% endif %}
 
-        {# Suppression du profil : Admin ou Modérateur (sauf Modo sur un Admin) #}
-        {% if request.user.profile.droit == "Admin" or request.user.profile.droit == "Modo" and profile.droit != "Admin" %}
-            <form method="post" action="{% url 'profil:delete' profile.user.username %}"
-                  onsubmit="return confirm('{% trans "Supprimer définitivement ce profil ?" %}');">
-                {% csrf_token %}
-                <button type="submit" id="bouton_submit" style="background-color: crimson;">
-                    🗑️ {% trans "Supprimer ce profil" %}
-                </button>
-            </form>
-        {% endif %}
+    {# Suppression du profil : Admin ou Modérateur (sauf Modo sur un Admin) #}
+    {% trans "Supprimer définitivement ce profil ?" as confirmation_suppression %}
+    {% if request.user.profile.droit == "Admin" or request.user.profile.droit == "Modo" and profile.droit != "Admin" %}
+        <form method="post"
+            action="{% url 'profil:delete' profile.user.username %}"
+            onsubmit="return confirm('{{ confirmation_suppression|escapejs }}');">
+
+            {% csrf_token %}
+
+            <button type="submit" id="bouton_submit" style="background-color: crimson;">
+                🗑️ {% trans "Supprimer ce profil" %}
+            </button>
+
+        </form>
     {% endif %}
 </div>
 {% endwith %}
