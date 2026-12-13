@@ -49,7 +49,7 @@ INSTALLED_APPS = [
 ]
 
 
-LOGIN_URL = "profiles:login"
+LOGIN_URL = "profil:login"
 LOGIN_REDIRECT_URL = "profil:redirect"
 LOGOUT_REDIRECT_URL = "profil:login"
 
