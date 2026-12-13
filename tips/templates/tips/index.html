@@ -123,4 +123,11 @@
 
     {% endfor %}
 
+    <a href="{% url 'accueil' %}" class="retour">
+        <img src="/media/media/arrow.png"
+                width="70px"
+                height="70px"
+                alt="{% trans 'Flèche de retour' %}">
+    </a>
+
 {% endblock %}

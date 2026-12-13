@@ -54,4 +54,12 @@
             <p><a href="{% url 'post' %}" style="color: var(--text);">{% trans "← Retour à la création d'astuce" %}</a></p>
         </div>
     </form>
+    <a href="{% url 'post' %}" class="retour">
+        <img src="/media/media/arrow.png"
+                width="70px"
+                height="70px"
+                alt="{% trans 'Flèche de retour' %}">
+    </a>
+
+
 {% endblock %}
