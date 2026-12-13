@@ -65,10 +65,9 @@
                     {% csrf_token %}
                     <label for="droit">{% trans "Changer les droits" %}</label>
                     <select name="droit" id="droit">
-                        <option value="Client" {% if profile.droit == "Client" %}selected{% endif %}>Client</option>
-                        <option value="Modo" {% if profile.droit == "Modo" %}selected{% endif %}>Modérateur</option>
-                        <option value="Admin" {% if profile.droit == "Admin" %}selected{% endif %}>Administrateur</option>
-                    </select>
+                        <option value="Client" {% if profile.droit == "Client" %}selected{% endif %}>{% trans "Client" %}</option>
+                        <option value="Modo" {% if profile.droit == "Modo" %}selected{% endif %}>{% trans "Modérateur" %}</option>
+                        <option value="Admin" {% if profile.droit == "Admin" %}selected{% endif %}>{% trans "Administrateur" %}</option>                    </select>
                     <button type="submit" id="bouton_submit">{% trans "Appliquer les droits" %}</button>
                 </form>
             </div>

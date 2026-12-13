@@ -497,3 +497,11 @@ msgstr "Dieses Profil endgültig löschen?"
 
 msgid "Supprimer ce profil"
 msgstr "Profil löschen"
+
+
+msgid "Client"
+msgstr "Kunde"
+msgid "Modérateur"
+msgstr "Moderator"
+msgid "Administrateur"
+msgstr "Administrator"
