@@ -75,6 +75,7 @@
 
     {# Suppression du profil : Admin ou Modérateur (sauf Modo sur un Admin) #}
     {% trans "Supprimer définitivement ce profil ?" as confirmation_suppression %}
+
     {% if request.user.profile.droit == "Admin" or request.user.profile.droit == "Modo" and profile.droit != "Admin" %}
         <form method="post"
             action="{% url 'profil:delete' profile.user.username %}"
@@ -88,6 +89,10 @@
 
         </form>
     {% endif %}
+
+    {# Fermeture de la condition request.user.is_authenticated #}
+    {% endif %}
+
 </div>
 {% endwith %}
 {% endblock %}
