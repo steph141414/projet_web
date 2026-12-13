@@ -93,4 +93,15 @@ class Answer(models.Model):
     def __str__(self):
         return f"Réponse au commentaire {self.commentary.id}"
 
+class SearchWord(models.Model):
+    word=models.CharField(max_length=100,unique=True)
+
+    tips=models.ManyToManyField(
+        tip,
+        related_name='search_words',
+        blank=True
+    )
+
+    def __str__(self):
+        return self.word
 

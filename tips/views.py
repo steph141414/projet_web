@@ -3,6 +3,8 @@ from post.models import Commentary, Answer, tip, Game
 from post.forms import AnswerForm, CommentaryForm
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from post.search import rechercher_tips
+
 
 # Create your views here.
 def index(request):
@@ -13,7 +15,7 @@ def index(request):
     jeu_selectionne = request.GET.get('jeu', '')
 
     if recherche:
-        tips = tips.filter(tip_title__icontains=recherche)
+        tips = rechercher_tips(recherche)
 
     if jeu_selectionne:
         tips = tips.filter(tip_game__id=jeu_selectionne)
