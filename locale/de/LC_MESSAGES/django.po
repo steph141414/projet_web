@@ -455,3 +455,20 @@ msgstr "Kein Bild verfügbar."
 #: tout_le_code.txt:93 tout_le_code.txt:1708 tout_le_code.txt:2152
 msgid "Valider"
 msgstr "Übernehmen"
+
+
+msgid "Répondre au commentaire :"
+msgstr "Auf den Kommentar antworten:"
+
+msgid "Envoyer"
+msgstr "Senden"
+
+msgid "Connecte-toi pour répondre à ce commentaire."
+msgstr "Melde dich an, um auf diesen Kommentar zu antworten."
+
+msgid "Ajouter un commentaire pour l'astuce :"
+msgstr "Einen Kommentar zum Tipp hinzufügen:"
+
+msgid "Connecte-toi pour commenter cette astuce."
+msgstr "Melde dich an, um diesen Tipp zu kommentieren."
+

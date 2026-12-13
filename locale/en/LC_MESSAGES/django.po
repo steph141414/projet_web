@@ -455,3 +455,20 @@ msgstr "No image available."
 #: tout_le_code.txt:93 tout_le_code.txt:1708 tout_le_code.txt:2152
 msgid "Valider"
 msgstr "Apply"
+
+
+msgid "Répondre au commentaire :"
+msgstr "Reply to the comment:"
+
+msgid "Envoyer"
+msgstr "Send"
+
+msgid "Connecte-toi pour répondre à ce commentaire."
+msgstr "Log in to reply to this comment."
+
+msgid "Ajouter un commentaire pour l'astuce :"
+msgstr "Add a comment to the tip:"
+
+msgid "Connecte-toi pour commenter cette astuce."
+msgstr "Log in to comment on this tip."
+

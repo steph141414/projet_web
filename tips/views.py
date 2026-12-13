@@ -69,7 +69,6 @@ def add_answer(request,id):
 
     return render(request, 'tips/add_answer.html', { 'commentary' :commentary, 'answer_form' :answer_form })
 
-
 def add_commentary(request,id):
     tip3=get_object_or_404(tip, id=id)
 

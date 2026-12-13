@@ -1,19 +1,35 @@
+
 {% extends "tips/baseLayout.html" %}
+{% load i18n %}
 
 {% block content %}
     <div class="grand_pere_add_answer">
         <div class="pere_add_answer">
-            <h2>Répondre au commentaire : </h2>
-            <p class="right_commentary">{{ commentary.commentary_text }}</p>
-            <form method="POST" class="add_answer">
-                {% csrf_token %}
 
-                {{ answer_form.as_p }}
+            <h2>{% trans "Répondre au commentaire :" %}</h2>
 
-                <button type="submit" class="submit_answer">Envoyer</button>
-            </form>
+            <p class="right_commentary">
+                {{ commentary.commentary_text }}
+            </p>
+
+            {% if user.is_authenticated %}
+                <form method="POST" class="add_answer">
+                    {% csrf_token %}
+
+                    {{ answer_form.as_p }}
+
+                    <button type="submit" class="submit_answer">
+                        {% trans "Envoyer" %}
+                    </button>
+                </form>
+            {% else %}
+                <p>{% trans "Connecte-toi pour répondre à ce commentaire." %}</p>
+
+                <a href="{% url 'profil:login' %}">
+                    {% trans "Se connecter" %}
+                </a>
+            {% endif %}
+
         </div>
     </div>
-
 {% endblock %}
-
