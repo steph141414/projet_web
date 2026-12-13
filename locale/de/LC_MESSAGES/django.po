@@ -472,3 +472,28 @@ msgstr "Einen Kommentar zum Tipp hinzufügen:"
 msgid "Connecte-toi pour commenter cette astuce."
 msgstr "Melde dich an, um diesen Tipp zu kommentieren."
 
+#: tips/templates/tips/detail_tip.html
+msgid "Supprimer ce post ?"
+msgstr "Diesen Beitrag löschen?"
+
+msgid "Supprimer le post"
+msgstr "Beitrag löschen"
+
+msgid "Supprimer ce commentaire ?"
+msgstr "Diesen Kommentar löschen?"
+
+msgid "Supprimer cette réponse ?"
+msgstr "Diese Antwort löschen?"
+
+#: profil/templates/profil/detail.html
+msgid "Changer les droits"
+msgstr "Rechte ändern"
+
+msgid "Appliquer les droits"
+msgstr "Rechte anwenden"
+
+msgid "Supprimer définitivement ce profil ?"
+msgstr "Dieses Profil endgültig löschen?"
+
+msgid "Supprimer ce profil"
+msgstr "Profil löschen"

@@ -472,3 +472,29 @@ msgstr "Add a comment to the tip:"
 msgid "Connecte-toi pour commenter cette astuce."
 msgstr "Log in to comment on this tip."
 
+#: tips/templates/tips/detail_tip.html
+msgid "Supprimer ce post ?"
+msgstr "Delete this post?"
+
+msgid "Supprimer le post"
+msgstr "Delete post"
+
+msgid "Supprimer ce commentaire ?"
+msgstr "Delete this comment?"
+
+msgid "Supprimer cette réponse ?"
+msgstr "Delete this reply?"
+
+#: profil/templates/profil/detail.html
+msgid "Changer les droits"
+msgstr "Change permissions"
+
+msgid "Appliquer les droits"
+msgstr "Apply permissions"
+
+msgid "Supprimer définitivement ce profil ?"
+msgstr "Permanently delete this profile?"
+
+msgid "Supprimer ce profil"
+msgstr "Delete this profile"
+
