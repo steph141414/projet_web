@@ -26,14 +26,14 @@
         <form id="language_form" action="{% url 'set_language' %}" method="post">
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ request.get_full_path }}">
-            <select name="language" aria-label="{% trans 'Langue' %}">
+            <span>🌐</span>
+            <select name="language" aria-label="{% trans 'Langue' %}" onchange="this.form.submit()">
                 {% for code, name in AVAILABLE_LANGUAGES %}
                     <option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>
                         {{ name }}
                     </option>
                 {% endfor %}
             </select>
-            <button type="submit">{% trans "Valider" %}</button>
         </form>
     </section>
     <section>

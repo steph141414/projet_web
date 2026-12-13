@@ -1,0 +1,19 @@
+{% extends "tips/baseLayout.html" %}
+
+{% block content %}
+    <div class="grand_pere_add_answer">
+        <div class="pere_add_answer">
+            <h2>Répondre au commentaire : </h2>
+            <p class="right_commentary">{{ commentary.commentary_text }}</p>
+            <form method="POST" class="add_answer">
+                {% csrf_token %}
+
+                {{ answer_form.as_p }}
+
+                <button type="submit" class="submit_answer">Envoyer</button>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}
+

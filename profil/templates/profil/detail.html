@@ -44,7 +44,7 @@
     </div>
     <div class="formulaire">
         <label>{% trans "Droits" %}</label>
-        <p class="aides">{{ profile.droit }}</p>
+        <p class="aides">{{ profile.get_droit_display }}</p>
     </div>
 
     {% if request.user == profile.user %}
@@ -56,6 +56,34 @@
             {% csrf_token %}
             <button type="submit" id="bouton_submit">{% trans "Se déconnecter" %}</button>
         </form>
+    {% endif %}
+    {% if request.user.is_authenticated and request.user != profile.user %}
+        {# Changement des droits : uniquement Admin sur un non-Admin #}
+        {% if request.user.profile.droit == "Admin" and profile.droit != "Admin" %}
+            <div class="formulaire" style="margin-top: 25px; border-top: 2px solid black; padding-top: 15px;">
+                <form method="post" action="{% url 'profil:change_role' profile.user.username %}">
+                    {% csrf_token %}
+                    <label for="droit">{% trans "Changer les droits" %}</label>
+                    <select name="droit" id="droit">
+                        <option value="Client" {% if profile.droit == "Client" %}selected{% endif %}>Client</option>
+                        <option value="Modo" {% if profile.droit == "Modo" %}selected{% endif %}>Modérateur</option>
+                        <option value="Admin" {% if profile.droit == "Admin" %}selected{% endif %}>Administrateur</option>
+                    </select>
+                    <button type="submit" id="bouton_submit">{% trans "Appliquer les droits" %}</button>
+                </form>
+            </div>
+        {% endif %}
+
+        {# Suppression du profil : Admin ou Modérateur (sauf Modo sur un Admin) #}
+        {% if request.user.profile.droit == "Admin" or request.user.profile.droit == "Modo" and profile.droit != "Admin" %}
+            <form method="post" action="{% url 'profil:delete' profile.user.username %}"
+                  onsubmit="return confirm('{% trans "Supprimer définitivement ce profil ?" %}');">
+                {% csrf_token %}
+                <button type="submit" id="bouton_submit" style="background-color: crimson;">
+                    🗑️ {% trans "Supprimer ce profil" %}
+                </button>
+            </form>
+        {% endif %}
     {% endif %}
 </div>
 {% endwith %}
